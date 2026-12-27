@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLD AMOY · 老厦门历史文献与影像数字档案馆</title>
+<meta name="description" content="老厦门（Amoy / 鼓浪屿 / 嘉禾屿）历史地图、明清方志古籍、十五音白话字方言辞书、老照片考证与近代西文善本数字档案馆">
+<style>
+  :root {
+    --bg: #0b1018;
+    --bg-elev: #111826;
+    --surface: #161f30;
+    --surface2: #1e2a40;
+    --surface3: #263550;
+    --border: #2b3a55;
+    --border-light: #3b4f73;
+    --text: #eef2f8;
+    --text-sec: #cbd5e1;
+    --muted: #8fa0bc;
+    --gold: #eab308;
+    --gold-bright: #fde047;
+    --gold-soft: rgba(234, 179, 8, 0.15);
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --emerald: #34d399;
+    --rose: #f87171;
+    --paper-bg: #f6f1e5;
+    --paper-surface: #efe7d6;
+    --paper-text: #231f1a;
+    --paper-muted: #6b5e4c;
+    --paper-border: #d8ccb8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; line-height: 1.65; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select { font-family: inherit; }
+
+  /* Top Header */
+  .site-header {
+    background: linear-gradient(135deg, #0e1523 0%, #182338 60%, #1c2536 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+  }
+  .header-inner {
+    max-width: 1560px; margin: 0 auto; padding: 14px 24px 12px;
+  }
+  .brand-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand-left { display: flex; align-items: center; gap: 14px; }
+  .brand-seal {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+    color: #111827; font-weight: 900; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 1px; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.3);
+    flex-shrink: 0;
+  }
+  .brand-title { margin: 0; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: 0.6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .domain-pill {
+    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold-bright); border: 1px solid rgba(234, 179, 8, 0.4);
+    letter-spacing: 0.4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .brand-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .global-search-form {
+    display: flex; align-items: center; gap: 8px; flex: 1 1 300px; max-width: 460px;
+  }
+  .global-search-input {
+    flex: 1; padding: 8px 14px; border-radius: 9px;
+    border: 1px solid var(--border-light); background: #0a0f18; color: var(--text);
+    font-size: 13.5px; outline: none; transition: border-color 0.15s;
+  }
+  .global-search-input:focus { border-color: var(--gold); }
+  .btn {
+    padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-size: 13px;
+    cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); color: #fff; }
+  .btn-gold { background: var(--gold); color: #111827; border-color: var(--gold); font-weight: 700; }
+  .btn-gold:hover { background: #facc15; border-color: #facc15; color: #111827; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+  .btn-close { background: #3b1d24; border-color: #7f1d1d; color: #fecaca; }
+  .btn-close:hover { background: #581c27; border-color: #ef4444; }
+
+  /* Main Navigation Tabs */
+  .nav-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .hall-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hall-tab {
+    padding: 7px 16px; border-radius: 9px; border: 1px solid transparent;
+    background: rgba(255,255,255,0.03); color: var(--text-sec); font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.16s; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .hall-tab:hover { background: var(--surface2); color: #fff; }
+  .hall-tab.active {
+    background: var(--gold-soft); color: var(--gold-bright);
+    border-color: rgba(234, 179, 8, 0.55); box-shadow: inset 0 0 12px rgba(234, 179, 8, 0.08);
+  }
+  .count-chip {
+    font-size: 11px; padding: 1px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.09); color: var(--text-sec); font-weight: 700;
+  }
+  .hall-tab.active .count-chip { background: var(--gold); color: #111827; }
+  .header-stats { font-size: 12px; color: var(--muted); }
+
+  /* Container & Views */
+  .main-wrap { max-width: 1560px; margin: 0 auto; padding: 20px 24px 60px; }
+  .hall-view { display: none; }
+  .hall-view.active { display: block; }
+
+  /* Filter Toolbar */
+  .sub-toolbar {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 11px;
+  }
+  .sub-toolbar-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .local-search {
+    flex: 1 1 280px; max-width: 460px; padding: 8px 13px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0a0e17; color: var(--text); font-size: 13.5px; outline: none;
+  }
+  .local-search:focus { border-color: var(--gold); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 12.5px; cursor: pointer; transition: all 0.14s;
+  }
+  .pill:hover { color: #fff; border-color: var(--border-light); }
+  .pill.active { background: var(--gold); color: #111827; border-color: var(--gold); font-weight: 700; }
+  .pill.special { border-color: rgba(234,179,8,0.55); color: var(--gold-bright); }
+  .pill.special.active { background: var(--gold); color: #111827; }
+
+  .status-line {
+    font-size: 13px; color: var(--muted); margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center;
+  }
+
+  /* Hall 1: Photo Cards Grid */
+  .photo-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px;
+  }
+  .photo-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+  }
+  .photo-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 12px 28px rgba(0,0,0,0.42); }
+  .thumb-wrap {
+    position: relative; width: 100%; height: 210px; background: #070a10;
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge-row {
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; gap: 6px; pointer-events: none;
+  }
+  .badge {
+    font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 700;
+    background: rgba(11, 16, 24, 0.86); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.15);
+  }
+  .badge-gold { background: rgba(234,179,8,0.95); color: #111827; border-color: #fde047; }
+  .card-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card-title { font-size: 15px; font-weight: 700; color: #fff; line-height: 1.42; }
+  .card-meta { font-size: 12px; color: #fde68a; }
+  .card-desc {
+    font-size: 13px; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  /* Hall 2: Classics & Research Monographs */
+  .docs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;
+  }
+  .doc-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 9px;
+    cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .doc-card:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+  .doc-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+  .tag-cat {
+    font-size: 11.5px; padding: 2px 9px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56,189,248,0.28); font-weight: 600;
+  }
+  .tag-size { font-size: 11.5px; color: var(--muted); }
+  .doc-title { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.42; margin: 0; }
+  .doc-author { font-size: 12.5px; color: #fde68a; }
+  .doc-summary {
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: 1;
+  }
+  .doc-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: var(--text-sec);
+  }
+
+  /* Built-in Classical Reader View */
+  .reader-shell {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; box-shadow: 0 16px 42px rgba(0,0,0,0.45);
+  }
+  .reader-shell.open { display: block; }
+  .reader-topbar {
+    background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
+  }
+  .reader-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .reader-find-input {
+    padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border-light);
+    background: #0a0f18; color: var(--text); font-size: 12.5px; width: 190px; outline: none;
+  }
+  .reader-find-input:focus { border-color: var(--gold); }
+  .reader-body-wrap {
+    display: flex; height: calc(100vh - 190px); min-height: 540px;
+  }
+  .reader-toc {
+    width: 290px; flex-shrink: 0; border-right: 1px solid var(--border);
+    background: #101724; overflow-y: auto; padding: 14px 12px 30px;
+  }
+  .toc-header { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.6px; padding: 0 8px 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+  .toc-item {
+    display: block; padding: 6px 9px; border-radius: 6px; color: var(--text-sec);
+    font-size: 13px; line-height: 1.4; cursor: pointer; margin-bottom: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .toc-item:hover { background: var(--surface2); color: #fff; text-decoration: none; }
+  .toc-lvl-2 { padding-left: 20px; font-size: 12.5px; color: var(--muted); }
+  .toc-lvl-3 { padding-left: 32px; font-size: 12px; color: var(--muted); }
+
+  .reader-content-col {
+    flex: 1; overflow-y: auto; padding: 28px 42px 60px; scroll-behavior: smooth;
+  }
+  .reader-shell.paper-mode .reader-content-col {
+    background: var(--paper-bg); color: var(--paper-text);
+  }
+  .reader-shell.paper-mode .reader-toc {
+    background: var(--paper-surface); border-right-color: var(--paper-border);
+  }
+  .reader-shell.paper-mode .toc-header { color: #854d0e; border-bottom-color: var(--paper-border); }
+  .reader-shell.paper-mode .toc-item { color: #3f362c; }
+  .reader-shell.paper-mode .toc-item:hover { background: rgba(0,0,0,0.06); color: #000; }
+
+  .md-meta-banner {
+    background: rgba(234, 179, 8, 0.09); border: 1px solid rgba(234, 179, 8, 0.3);
+    border-radius: 10px; padding: 13px 16px; margin-bottom: 24px; font-size: 13px;
+  }
+  .reader-shell.paper-mode .md-meta-banner {
+    background: #ebe1cc; border-color: #cbbba0; color: #3a3024;
+  }
+
+  /* Rendered Markdown Typography */
+  .md-article { max-width: 880px; margin: 0 auto; font-size: 16px; line-height: 1.88; }
+  .md-article h1 { font-size: 1.75em; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin: 0 0 18px; line-height: 1.35; }
+  .md-article h2 { font-size: 1.38em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px dashed rgba(143,160,188,0.28); color: #fde68a; }
+  .md-article h3 { font-size: 1.15em; margin: 24px 0 8px; color: #7dd3fc; }
+  .md-article h4 { font-size: 1.04em; margin: 18px 0 6px; }
+  .reader-shell.paper-mode .md-article h1 { border-bottom-color: var(--paper-border); color: #1a1510; }
+  .reader-shell.paper-mode .md-article h2 { color: #7c2d12; border-bottom-color: var(--paper-border); }
+  .reader-shell.paper-mode .md-article h3 { color: #1e3a8a; }
+  .md-article p { margin: 0 0 15px; text-align: justify; }
+  .md-article blockquote {
+    margin: 16px 0; padding: 10px 16px; border-left: 4px solid var(--gold);
+    background: rgba(255,255,255,0.04); border-radius: 0 8px 8px 0;
+  }
+  .reader-shell.paper-mode .md-article blockquote { background: rgba(0,0,0,0.045); border-left-color: #b45309; }
+  .md-article ul, .md-article ol { margin: 0 0 16px; padding-left: 24px; }
+  .md-article li { margin-bottom: 5px; }
+  .md-article hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+  .reader-shell.paper-mode .md-article hr { border-top-color: var(--paper-border); }
+  .md-article code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.9em;
+    padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.09);
+  }
+  .reader-shell.paper-mode .md-article code { background: rgba(0,0,0,0.08); }
+  .md-article pre {
+    padding: 14px; border-radius: 9px; background: #090d14; color: #e2e8f0;
+    overflow-x: auto; font-size: 13.5px; line-height: 1.55;
+  }
+  .md-table-wrap { overflow-x: auto; margin: 16px 0 22px; }
+  .md-article table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .md-article th, .md-article td {
+    border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top;
+  }
+  .md-article th { background: rgba(255,255,255,0.06); font-weight: 700; }
+  .reader-shell.paper-mode .md-article th, .reader-shell.paper-mode .md-article td { border-color: var(--paper-border); }
+  .reader-shell.paper-mode .md-article th { background: #e5dac3; }
+  mark.hl { background: #facc15; color: #111827; padding: 1px 3px; border-radius: 3px; font-weight: 700; }
+  mark.hl.current { background: #f97316; color: #fff; outline: 2px solid #fdba74; }
+
+  /* Hall 3: Books & PDF Reading Room */
+  .books-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;
+  }
+  .book-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .book-card:hover { border-color: var(--border-light); box-shadow: 0 8px 22px rgba(0,0,0,0.32); }
+  .book-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .book-id { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--gold); }
+  .type-badge {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  }
+  .type-pdf { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+  .type-md { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+  .type-offline { background: rgba(148, 163, 184, 0.14); color: var(--muted); border: 1px solid rgba(148, 163, 184, 0.25); }
+  .book-title { font-size: 16px; font-weight: 700; color: #fff; margin: 0; line-height: 1.4; }
+  .book-meta { font-size: 12.5px; color: #fde68a; }
+  .book-summary { font-size: 13px; color: var(--muted); line-height: 1.62; flex: 1; }
+  .book-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); }
+
+  /* Hall 4: Unified Search */
+  .hot-chips { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .search-section { margin-bottom: 28px; }
+  .search-sec-title {
+    font-size: 16px; font-weight: 700; color: var(--gold-bright);
+    margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .hit-doc-list { display: flex; flex-direction: column; gap: 12px; }
+  .hit-doc-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+    padding: 14px 18px; cursor: pointer; transition: border-color 0.15s;
+  }
+  .hit-doc-card:hover { border-color: var(--gold); }
+  .hit-snippet {
+    margin-top: 8px; padding: 8px 12px; border-radius: 7px;
+    background: rgba(10, 15, 24, 0.65); border-left: 3px solid var(--accent);
+    font-size: 13px; color: var(--text-sec); line-height: 1.6;
+  }
+  .hit-chap { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-bottom: 2px; }
+
+  /* Modals (Photo Lightbox + PDF Reader Modal) */
+  .modal {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(6, 9, 15, 0.94); backdrop-filter: blur(5px);
+  }
+  .modal.open { display: flex; }
+  .modal-inner { display: flex; width: 100%; height: 100%; }
+  .stage-col { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; background: #06090f; }
+  .stage-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 16px; background: #111826; border-bottom: 1px solid var(--border);
+  }
+  .viewport {
+    flex: 1; overflow: hidden; position: relative; cursor: grab;
+    display: flex; align-items: center; justify-content: center; user-select: none; touch-action: none;
+  }
+  .viewport:active { cursor: grabbing; }
+  .viewport img {
+    max-width: 96%; max-height: 94%; transform-origin: center center;
+    transition: transform 0.05s linear; box-shadow: 0 12px 42px rgba(0,0,0,0.7);
+  }
+  .viewport img.inverted { filter: invert(1); }
+  .info-col {
+    width: 420px; max-width: 40vw; background: var(--surface); border-left: 1px solid var(--border);
+    padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 13px;
+  }
+  .info-id { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 0.8px; }
+  .info-title { font-size: 18.5px; font-weight: 700; color: #fff; margin: 0; line-height: 1.42; }
+  .kv { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 10px 13px; font-size: 13px; }
+  .kv div { margin: 4px 0; }
+  .kv b { color: #fde68a; }
+  .explain-box {
+    background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.28);
+    border-radius: 10px; padding: 14px; font-size: 14px; color: #f1f5f9; line-height: 1.76;
+  }
+  .raw-box { font-size: 12px; color: var(--muted); word-break: break-word; border-top: 1px solid var(--border); padding-top: 12px; }
+
+  .pdf-frame { flex: 1; width: 100%; border: none; background: #1a1f2b; }
+
+  @media (max-width: 960px) {
+    .modal-inner { flex-direction: column; }
+    .info-col { width: 100%; max-width: 100%; height: 43vh; border-left: none; border-top: 1px solid var(--border); }
+    .reader-body-wrap { flex-direction: column; height: auto; }
+    .reader-toc { width: 100%; max-height: 200px; border-right: none; border-bottom: 1px solid var(--border); }
+    .reader-content-col { padding: 20px 18px 44px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-seal">鹭</div>
+        <div>
+          <h1 class="brand-title">
+            <span>老厦门（Old Amoy）历史文献与影像数字档案馆</span>
+            <span class="domain-pill">oldamoy.cloud.run</span>
+          </h1>
+          <div class="brand-sub">厦门本岛 · 鼓浪屿 · 嘉禾里 ｜ 古海图 · 明清方志 · 十五音白话字 · 百年老照片 · 西文善本全库</div>
+        </div>
+      </div>
+
+      <form class="global-search-form" id="globalSearchForm">
+        <input id="globalSearchInput" class="global-search-input" type="text" placeholder="全库跨模态检索（如：篔筜、海蛎、工夫茶、十五音、枋湖、万巴德）...">
+        <button type="submit" class="btn btn-gold">全库检索</button>
+      </form>
+    </div>
+
+    <div class="nav-bar">
+      <div class="hall-tabs">
+        <button class="hall-tab active" data-hall="photos">
+          <span>🖼️ 历史影像与古图馆</span>
+          <span class="count-chip" id="navCountPhotos">148</span>
+        </button>
+        <button class="hall-tab" data-hall="classics">
+          <span>📜 方志古籍与考证馆</span>
+          <span class="count-chip" id="navCountDocs">31</span>
+        </button>
+        <button class="hall-tab" data-hall="pdfs">
+          <span>📚 善本刻本 PDF 阅览室</span>
+          <span class="count-chip" id="navCountPdfs">30</span>
+        </button>
+        <button class="hall-tab" data-hall="search">
+          <span>🔍 全库联合检索</span>
+        </button>
+      </div>
+      <div class="header-stats" id="headerSummaryStats">正在载入全馆编目数据...</div>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrap">
+
+  <!-- HALL 1: PHOTOS & MAPS -->
+  <section id="hall-photos" class="hall-view active">
+    <div class="sub-toolbar">
+      <div class="sub-toolbar-top">
+        <input id="photoSearchInput" class="local-search" type="text" placeholder="筛选影像标题 / 老地名 / 年代 / 摄影师（如：汤姆森、海后滩、南普陀、茶桌仔、侨批）...">
+        <span style="font-size:12.5px;color:var(--muted);">支持滚轮 10 倍无级缩放、拖拽识读古地图小字及「中文标注版 ⇄ 原图」一键切换</span>
+      </div>
+      <div id="photoCatPills" class="pill-row"></div>
+    </div>
+    <div class="status-line">
+      <span id="photoStatsText"></span>
+    </div>
+    <div id="photoGrid" class="photo-grid"></div>
+  </section>
+
+  <!-- HALL 2: CLASSICS & MONOGRAPHS (MARKDOWN) -->
+  <section id="hall-classics" class="hall-view">
+    <div id="docsListContainer">
+      <div class="sub-toolbar">
+        <div class="sub-toolbar-top">
+          <input id="docSearchInput" class="local-search" type="text" placeholder="按书名、作者或摘要筛选古籍与考证（如：厦门志、东西洋考、闽中海错疏、枋湖、风俗记）...">
+          <span style="font-size:12.5px;color:var(--muted);">收录道光《厦门志》十六卷全本、《东西洋考》、《闽中海错疏》等点校全文及专题考释</span>
+        </div>
+        <div id="docCatPills" class="pill-row"></div>
+      </div>
+      <div class="status-line">
+        <span id="docStatsText"></span>
+      </div>
+      <div id="docsGrid" class="docs-grid"></div>
+    </div>
+
+    <!-- Built-in Reader -->
+    <div id="readerShell" class="reader-shell">
+      <div class="reader-topbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn" id="btnReaderBack">← 返回典籍目录</button>
+          <strong id="readerTopTitle" style="font-size:15px;color:#fff;"></strong>
+        </div>
+        <div class="reader-tools">
+          <input id="readerFindInput" class="reader-find-input" type="text" placeholder="书内查找词语（回车跳转）...">
+          <button class="btn btn-sm" id="btnFindPrev" title="上一处">↑</button>
+          <button class="btn btn-sm" id="btnFindNext" title="下一处">↓</button>
+          <span id="readerFindCount" style="font-size:12px;color:var(--gold);min-width:46px;"></span>
+          <button class="btn btn-sm" id="btnFontDec">A-</button>
+          <button class="btn btn-sm" id="btnFontInc">A+</button>
+          <button class="btn btn-sm" id="btnPaperToggle">宣纸护眼</button>
+          <a class="btn btn-sm" id="btnDownloadMd" href="#" download>⬇ 下载原文</a>
+        </div>
+      </div>
+      <div class="reader-body-wrap">
+        <aside class="reader-toc">
+          <div class="toc-header">卷目与章节导航</div>
+          <div id="readerTocList"></div>
+        </aside>
+        <div class="reader-content-col" id="readerScrollCol">
+          <div id="readerMetaBanner" class="md-meta-banner"></div>
+          <article id="readerArticle" class="md-article"></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALL 3: PDF READING ROOM & BIBLIOGRAPHY -->
+  <section id="hall-pdfs" class="hall-view">
+    <div class="sub-toolbar">
+      <div class="sub-toolbar-top">
+        <input id="bookSearchInput" class="local-search" type="text" placeholder="检索馆藏原版 PDF 专书 / 辞典 / 作者（如：十五音、杜嘉德、麦嘉温、Pitcher、海关、1878）...">
+        <a class="btn btn-sm" href="/files/00_%E6%A3%80%E7%B4%A2%E7%B4%A2%E5%BC%95%E4%B8%8E%E5%B7%A5%E5%85%B7/%E6%96%87%E7%8C%AE%E4%B9%A6%E7%9B%AE%E7%99%BB%E8%AE%B0%E8%A1%A8.csv?download=1">⬇ 导出书目台账 CSV</a>
+      </div>
+      <div id="bookCatPills" class="pill-row"></div>
+    </div>
+    <div class="status-line">
+      <span id="bookStatsText"></span>
+      <span>支持 HTTP 分段流式加载：50MB+ 大部头《厦英大辞典》亦可站内即点即读、按页跳转</span>
+    </div>
+    <div id="booksGrid" class="books-grid"></div>
+  </section>
+
+  <!-- HALL 4: UNIFIED FULL-TEXT SEARCH -->
+  <section id="hall-search" class="hall-view">
+    <div class="sub-toolbar">
+      <div class="sub-toolbar-top" style="justify-content:flex-start;">
+        <span style="font-size:13px;color:var(--gold);font-weight:700;">热门厦门史料专题词：</span>
+        <div class="hot-chips" id="hotSearchChips"></div>
+      </div>
+    </div>
+    <div id="searchResultSummary" class="status-line"></div>
+    <div id="searchResultsBody"></div>
+  </section>
+
+</main>
+
+<!-- MODAL 1: PHOTO LIGHTBOX -->
+<div id="photoModal" class="modal">
+  <div class="modal-inner">
+    <div class="stage-col">
+      <div class="stage-toolbar">
+        <button class="btn btn-sm" id="btnPhotoPrev">← 上一张</button>
+        <button class="btn btn-sm" id="btnPhotoNext">下一张 →</button>
+        <button class="btn btn-sm" id="btnZoomIn">放大 +</button>
+        <button class="btn btn-sm" id="btnZoomOut">缩小 -</button>
+        <button class="btn btn-sm" id="btnZoomReset">100%</button>
+        <button class="btn btn-sm btn-gold" id="btnToggleAnn" style="display:none;"></button>
+        <button class="btn btn-sm" id="btnInvert" style="display:none;">玻璃负片 ⇄ 正片</button>
+        <a class="btn btn-sm" id="btnPhotoDownload" href="#" download>⬇ 下载原图</a>
+        <button class="btn btn-sm btn-close" id="btnPhotoClose" style="margin-left:auto;">关闭 (Esc)</button>
+      </div>
+      <div class="viewport" id="photoViewport">
+        <img id="modalImg" src="" alt="">
+      </div>
+    </div>
+    <div class="info-col">
+      <div class="info-id" id="mId"></div>
+      <h2 class="info-title" id="mTitle"></h2>
+      <div class="kv">
+        <div><b>真实年代：</b><span id="mEra"></span></div>
+        <div><b>对应今址：</b><span id="mSpot"></span></div>
+        <div><b>馆藏分类：</b><span id="mCat"></span></div>
+        <div><b>摄影/制图：</b><span id="mCreator"></span></div>
+      </div>
+      <div class="explain-box" id="mExplain"></div>
+      <div class="raw-box">
+        <div><b>原始西文/旧注：</b><span id="mRawCap"></span></div>
+        <div style="margin-top:6px;"><b>馆藏归档路径：</b><span id="mPath"></span></div>
+        <div style="margin-top:4px;"><b>来源与许可：</b><span id="mSource"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: STREAMING PDF READER -->
+<div id="pdfModal" class="modal">
+  <div class="modal-inner" style="flex-direction:column;">
+    <div class="stage-toolbar" style="justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap;">
+        <span class="badge badge-gold" id="pdfModalId"></span>
+        <strong id="pdfModalTitle" style="color:#fff;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></strong>
+        <span id="pdfModalMeta" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-sm" id="pdfOpenTab" href="#" target="_blank" rel="noopener">↗ 新窗口全屏阅览</a>
+        <a class="btn btn-sm btn-gold" id="pdfDownloadBtn" href="#" download>⬇ 下载原书 PDF</a>
+        <a class="btn btn-sm" id="pdfSourceBtn" href="#" target="_blank" rel="noopener" style="display:none;">🔗 原馆藏页</a>
+        <button class="btn btn-sm btn-close" id="btnPdfClose">关闭 (Esc)</button>
+      </div>
+    </div>
+    <iframe id="pdfFrame" class="pdf-frame" src="about:blank" title="PDF 在线阅览器"></iframe>
+  </div>
+</div>
+
+<script>
+(() => {
+  let PHOTOS = [];
+  let BOOKS = [];
+  let DOCS = [];
+
+  let activeHall = 'photos';
+  let activePhotoCat = 'ALL';
+  let filteredPhotos = [];
+  let currentPhotoIdx = -1;
+  let showingAnnotated = false;
+  let scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0;
+
+  let activeDocCat = 'ALL';
+  let currentDoc = null;
+  let readerFontSize = 16;
+  let paperMode = false;
+  let highlightMarks = [];
+  let currentMarkIdx = -1;
+
+  let activeBookCat = 'PDF_ALL';
+
+  const HOT_KEYWORDS = [
+    '篔筜', '鼓浪屿', '海后滩', '十五音', '白话字', '海蛎',
+    '工夫茶', '沙茶', '保生大帝', '送王船', '南普陀', '枋湖',
+    '万巴德', '杜嘉德', '侨批', '台运'
+  ];
+
+  function fileUrl(relPath, download = false) {
+    const clean = (relPath || '').replace(/\\/g, '/').replace(/^\/+/, '');
+    const encoded = clean.split('/').map(encodeURIComponent).join('/');
+    return '/files/' + encoded + (download ? '?download=1' : '');
+  }
+
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function switchHall(hall, skipHash = false) {
+    activeHall = hall;
+    document.querySelectorAll('.hall-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.hall === hall);
+    });
+    document.querySelectorAll('.hall-view').forEach(sec => {
+      sec.classList.toggle('active', sec.id === 'hall-' + hall);
+    });
+    if (!skipHash) {
+      history.replaceState(null, '', '#' + hall);
+    }
+  }
+
+  document.querySelectorAll('.hall-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.hall === 'classics' && currentDoc) {
+        // stay in reader or return if clicked again
+      }
+      switchHall(btn.dataset.hall);
+    });
+  });
+
+  /* ================= HALL 1: PHOTOS ================= */
+  function buildPhotoCats() {
+    const cats = [
+      { key: 'ALL', label: `全部影像 (${PHOTOS.length})` },
+      { key: 'ANNOTATED', label: `★ 中文标注/正片精解 (${PHOTOS.filter(x => x.annotatedRelPath).length})`, special: true }
+    ];
+    const groups = [
+      '老地图与海图', '鼓浪屿专题', '晚清开埠', '民国建设', '抗战与解放前夕',
+      '厦门方言与十五音', '厦门人文与民俗信仰', '厦门饮食与茶俗市井',
+      '人物与风俗专藏', '侨批明信片与画报'
+    ];
+    groups.forEach(g => {
+      const cnt = PHOTOS.filter(x => x.catGroup === g).length;
+      if (cnt > 0) cats.push({ key: g, label: `${g} (${cnt})` });
+    });
+
+    const wrap = document.getElementById('photoCatPills');
+    wrap.innerHTML = '';
+    cats.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'pill' + (c.special ? ' special' : '') + (activePhotoCat === c.key ? ' active' : '');
+      b.textContent = c.label;
+      b.onclick = () => {
+        activePhotoCat = c.key;
+        buildPhotoCats();
+        renderPhotos();
+      };
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderPhotos() {
+    const q = document.getElementById('photoSearchInput').value.trim().toLowerCase();
+    filteredPhotos = PHOTOS.filter(it => {
+      if (activePhotoCat === 'ANNOTATED' && !it.annotatedRelPath) return false;
+      if (activePhotoCat !== 'ALL' && activePhotoCat !== 'ANNOTATED' && it.catGroup !== activePhotoCat) return false;
+      if (!q) return true;
+      const hay = [it.id, it.cnTitle, it.trueEra, it.modernSpot, it.cnExplain, it.rawCaption, it.creator, it.fileName].join(' ').toLowerCase();
+      return q.split(/\s+/).every(t => hay.includes(t));
+    });
+
+    document.getElementById('photoStatsText').textContent =
+      `当前展示 ${filteredPhotos.length} / ${PHOTOS.length} 幅历史影像与古海图`;
+
+    const grid = document.getElementById('photoGrid');
+    grid.innerHTML = '';
+    filteredPhotos.forEach((it, idx) => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      card.onclick = () => openPhotoModal(idx);
+      const thumbSrc = it.annotatedRelPath ? fileUrl(it.annotatedRelPath) : fileUrl(it.relPath);
+      card.innerHTML =
+        `<div class="thumb-wrap">` +
+          `<img loading="lazy" src="${thumbSrc}" alt="${escHtml(it.cnTitle)}">` +
+          `<div class="badge-row">` +
+            `<span class="badge">${escHtml(it.catGroup)}</span>` +
+            (it.annotatedRelPath
+              ? `<span class="badge badge-gold">${it.isNegative ? '★ 含正片还原版' : '★ 含中文标注图'}</span>`
+              : `<span class="badge">${escHtml(it.id)}</span>`) +
+          `</div>` +
+        `</div>` +
+        `<div class="card-body">` +
+          `<div class="card-title">${escHtml(it.cnTitle)}</div>` +
+          `<div class="card-meta">${escHtml(it.trueEra)} · ${escHtml(it.modernSpot)}</div>` +
+          `<div class="card-desc">${escHtml(it.cnExplain)}</div>` +
+        `</div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function applyTransform() {
+    document.getElementById('modalImg').style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  }
+  function resetZoom() { scale = 1; tx = 0; ty = 0; applyTransform(); }
+
+  function openPhotoModal(idx, listOverride = null) {
+    if (listOverride) filteredPhotos = listOverride;
+    currentPhotoIdx = idx;
+    const it = filteredPhotos[idx];
+    if (!it) return;
+    showingAnnotated = Boolean(it.annotatedRelPath);
+    document.getElementById('modalImg').classList.remove('inverted');
+    resetZoom();
+    updatePhotoModalView();
+    document.getElementById('photoModal').classList.add('open');
+  }
+
+  function updatePhotoModalView() {
+    const it = filteredPhotos[currentPhotoIdx];
+    if (!it) return;
+    const activePath = showingAnnotated && it.annotatedRelPath ? it.annotatedRelPath : it.relPath;
+    document.getElementById('modalImg').src = fileUrl(activePath);
+    document.getElementById('btnPhotoDownload').href = fileUrl(activePath, true);
+    document.getElementById('mId').textContent = `${it.id}  (${currentPhotoIdx + 1} / ${filteredPhotos.length})`;
+    document.getElementById('mTitle').textContent = it.cnTitle;
+    document.getElementById('mEra').textContent = it.trueEra;
+    document.getElementById('mSpot').textContent = it.modernSpot;
+    document.getElementById('mCat').textContent = (it.targetFolder || '').replace(/\\/g, ' / ');
+    document.getElementById('mCreator').textContent = it.creator;
+    document.getElementById('mExplain').textContent = it.cnExplain;
+    document.getElementById('mRawCap').textContent = it.rawCaption;
+    document.getElementById('mPath').textContent = activePath;
+
+    const srcEl = document.getElementById('mSource');
+    if (it.sourceUrl) {
+      srcEl.innerHTML = `<a href="${escHtml(it.sourceUrl)}" target="_blank" rel="noopener">${escHtml(it.source)}</a> (${escHtml(it.license)})`;
+    } else {
+      srcEl.textContent = `${it.source} (${it.license})`;
+    }
+
+    const btnAnn = document.getElementById('btnToggleAnn');
+    if (it.annotatedRelPath) {
+      btnAnn.style.display = 'inline-flex';
+      btnAnn.textContent = showingAnnotated ? '当前：中文标注版（切原图）' : '当前：原始档案图（切标注版）';
+    } else {
+      btnAnn.style.display = 'none';
+    }
+    const btnInv = document.getElementById('btnInvert');
+    btnInv.style.display = (it.isNegative && !showingAnnotated) ? 'inline-flex' : 'none';
+  }
+
+  document.getElementById('btnToggleAnn').onclick = () => {
+    showingAnnotated = !showingAnnotated;
+    document.getElementById('modalImg').classList.remove('inverted');
+    resetZoom();
+    updatePhotoModalView();
+  };
+  document.getElementById('btnInvert').onclick = () => {
+    document.getElementById('modalImg').classList.toggle('inverted');
+  };
+  document.getElementById('btnZoomIn').onclick = () => { scale = Math.min(10, scale * 1.35); applyTransform(); };
+  document.getElementById('btnZoomOut').onclick = () => { scale = Math.max(0.45, scale / 1.35); applyTransform(); };
+  document.getElementById('btnZoomReset').onclick = resetZoom;
+  document.getElementById('btnPhotoClose').onclick = () => document.getElementById('photoModal').classList.remove('open');
+  document.getElementById('btnPhotoPrev').onclick = () => { if (currentPhotoIdx > 0) openPhotoModal(currentPhotoIdx - 1); };
+  document.getElementById('btnPhotoNext').onclick = () => { if (currentPhotoIdx < filteredPhotos.length - 1) openPhotoModal(currentPhotoIdx + 1); };
+
+  const vp = document.getElementById('photoViewport');
+  vp.addEventListener('wheel', e => {
+    e.preventDefault();
+    scale = Math.max(0.45, Math.min(10, scale * (e.deltaY < 0 ? 1.18 : 0.85)));
+    applyTransform();
+  }, { passive: false });
+  vp.addEventListener('pointerdown', e => {
+    dragging = true; sx = e.clientX - tx; sy = e.clientY - ty;
+    vp.setPointerCapture(e.pointerId);
+  });
+  vp.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    tx = e.clientX - sx; ty = e.clientY - sy; applyTransform();
+  });
+  vp.addEventListener('pointerup', () => { dragging = false; });
+
+  document.getElementById('photoSearchInput').addEventListener('input', renderPhotos);
+
+  /* ================= HALL 2: CLASSICS & MARKDOWN READER ================= */
+  function buildDocCats() {
+    const groups = ['ALL'];
+    const labels = { 'ALL': `全部古籍与考证 (${DOCS.length})` };
+    DOCS.forEach(d => {
+      if (!labels[d.folderLabel]) {
+        groups.push(d.folderLabel);
+        labels[d.folderLabel] = `${d.folderLabel} (${DOCS.filter(x => x.folderLabel === d.folderLabel).length})`;
+      }
+    });
+
+    const wrap = document.getElementById('docCatPills');
+    wrap.innerHTML = '';
+    groups.forEach(g => {
+      const b = document.createElement('button');
+      b.className = 'pill' + (activeDocCat === g ? ' active' : '');
+      b.textContent = labels[g];
+      b.onclick = () => {
+        activeDocCat = g;
+        buildDocCats();
+        renderDocsList();
+      };
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderDocsList() {
+    const q = document.getElementById('docSearchInput').value.trim().toLowerCase();
+    const list = DOCS.filter(d => {
+      if (activeDocCat !== 'ALL' && d.folderLabel !== activeDocCat) return false;
+      if (!q) return true;
+      const hay = [d.title, d.author, d.era, d.summary, d.folderLabel, d.relPath].join(' ').toLowerCase();
+      return q.split(/\s+/).every(t => hay.includes(t));
+    });
+
+    document.getElementById('docStatsText').textContent =
+      `共展示 ${list.length} / ${DOCS.length} 部点校古籍、方志专卷与原创考证笔记（总计约 ${(list.reduce((s, x) => s + x.charCount, 0) / 10000).toFixed(1)} 万字）`;
+
+    const grid = document.getElementById('docsGrid');
+    grid.innerHTML = '';
+    list.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'doc-card';
+      card.onclick = () => openDocReader(d.relPath);
+      card.innerHTML =
+        `<div class="doc-tags">` +
+          `<span class="tag-cat">${escHtml(d.folderLabel)}</span>` +
+          `<span class="tag-size">${d.charCount.toLocaleString()} 字 · ${d.sizeKB} KB</span>` +
+        `</div>` +
+        `<h3 class="doc-title">${escHtml(d.title)}</h3>` +
+        `<div class="doc-author">${escHtml(d.author)}${d.era ? ' · ' + escHtml(d.era) : ''}</div>` +
+        `<div class="doc-summary">${escHtml(d.summary)}</div>` +
+        `<div class="doc-footer">` +
+          `<span>${d.headingCount} 个章节目录</span>` +
+          `<span style="color:var(--gold);font-weight:700;">阅读全文 →</span>` +
+        `</div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  document.getElementById('docSearchInput').addEventListener('input', renderDocsList);
+
+  // Clean zero-dependency Markdown -> HTML renderer with heading anchors matching server TOC
+  function renderMarkdownToHtml(md, docRelPath) {
+    const lines = md.replace(/^\uFEFF/, '').split(/\r?\n/);
+    const out = [];
+    let tocCounter = 0;
+    let inCode = false;
+    let codeBuf = [];
+    let inList = null; // 'ul' | 'ol'
+    let tableBuf = [];
+    let paraBuf = [];
+
+    const docDir = docRelPath.includes('/') ? docRelPath.slice(0, docRelPath.lastIndexOf('/')) : '';
+
+    function resolveRelTarget(href) {
+      if (!href || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('#')) return href;
+      let clean = href.replace(/^file:\/\/\/[a-zA-Z]:\/Amoy\//i, '').replace(/\\/g, '/');
+      try { clean = decodeURIComponent(clean); } catch {}
+      if (!href.startsWith('file:') && clean.startsWith('./')) clean = clean.slice(2);
+      if (!href.startsWith('file:') && docDir && !clean.match(/^0[0-9]_|^README\.md/i)) {
+        const stack = docDir.split('/').filter(Boolean);
+        for (const seg of clean.split('/')) {
+          if (seg === '..') stack.pop();
+          else if (seg && seg !== '.') stack.push(seg);
+        }
+        clean = stack.join('/');
+      }
+      return 'archive://' + clean;
+    }
+
+    function formatInline(text) {
+      let s = escHtml(text);
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, rawHref) => {
+        const resolved = resolveRelTarget(rawHref.trim());
+        if (resolved.startsWith('archive://')) {
+          const targetRel = resolved.slice('archive://'.length);
+          return `<a href="#" data-archive-link="${escHtml(targetRel)}">${label}</a>`;
+        }
+        if (resolved.startsWith('#')) {
+          return `<a href="${escHtml(resolved)}">${label}</a>`;
+        }
+        return `<a href="${escHtml(resolved)}" target="_blank" rel="noopener">${label}</a>`;
+      });
+      return s;
+    }
+
+    function flushPara() {
+      if (paraBuf.length) {
+        out.push(`<p>${paraBuf.map(formatInline).join('<br>')}</p>`);
+        paraBuf = [];
+      }
+    }
+    function flushList() {
+      if (inList) {
+        out.push(`</${inList}>`);
+        inList = null;
+      }
+    }
+    function flushTable() {
+      if (!tableBuf.length) return;
+      const rows = tableBuf.map(r =>
+        r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim())
+      );
+      if (rows.length >= 2 && rows[1].every(c => /^[:\-]+$/.test(c))) {
+        const hdr = rows[0];
+        const body = rows.slice(2);
+        let html = '<div class="md-table-wrap"><table><thead><tr>' +
+          hdr.map(h => `<th>${formatInline(h)}</th>`).join('') +
+          '</tr></thead><tbody>';
+        body.forEach(r => {
+          html += '<tr>' + hdr.map((_, idx) => `<td>${formatInline(r[idx] || '')}</td>`).join('') + '</tr>';
+        });
+        html += '</tbody></table></div>';
+        out.push(html);
+      } else {
+        rows.forEach(r => out.push(`<p>${formatInline(r.join(' | '))}</p>`));
+      }
+      tableBuf = [];
+    }
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (line.trim().startsWith('```')) {
+        flushPara(); flushList(); flushTable();
+        if (!inCode) {
+          inCode = true; codeBuf = [];
+        } else {
+          out.push(`<pre><code>${escHtml(codeBuf.join('\n'))}</code></pre>`);
+          inCode = false;
+        }
+        continue;
+      }
+      if (inCode) {
+        codeBuf.push(line);
+        continue;
+      }
+
+      const trimmed = line.trim();
+      if (!trimmed) {
+        flushPara(); flushList(); flushTable();
+        continue;
+      }
+
+      // Table row
+      if (trimmed.startsWith('|') || (tableBuf.length > 0 && trimmed.includes('|'))) {
+        flushPara(); flushList();
+        tableBuf.push(trimmed);
+        continue;
+      } else {
+        flushTable();
+      }
+
+      // Heading
+      const hMatch = line.match(/^(#{1,4})\s+(.+?)\s*$/);
+      if (hMatch) {
+        flushPara(); flushList();
+        const lvl = hMatch[1].length;
+        const rawText = hMatch[2].replace(/#+$/, '').trim();
+        const cleanText = rawText.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`(.+?)`/g, '$1');
+        let idAttr = '';
+        if (lvl <= 3) {
+          tocCounter++;
+          const slugClean = cleanText.replace(/[`*_~[\]()<>]/g, '').trim().replace(/\s+/g, '-').slice(0, 48);
+          const slug = 'sec-' + tocCounter + (slugClean ? '-' + slugClean : '');
+          idAttr = ` id="${escHtml(slug)}"`;
+        }
+        out.push(`<h${lvl}${idAttr}>${formatInline(rawText)}</h${lvl}>`);
+        continue;
+      }
+
+      // Horizontal rule
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+        flushPara(); flushList();
+        out.push('<hr>');
+        continue;
+      }
+
+      // Blockquote
+      if (trimmed.startsWith('>')) {
+        flushPara(); flushList();
+        const qText = trimmed.replace(/^>\s?/, '');
+        out.push(`<blockquote>${formatInline(qText)}</blockquote>`);
+        continue;
+      }
+
+      // Unordered list
+      const ulMatch = line.match(/^\s*[-*+]\s+(.+)$/);
+      if (ulMatch) {
+        flushPara();
+        if (inList !== 'ul') { flushList(); inList = 'ul'; out.push('<ul>'); }
+        out.push(`<li>${formatInline(ulMatch[1])}</li>`);
+        continue;
+      }
+
+      // Ordered list
+      const olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
+      if (olMatch) {
+        flushPara();
+        if (inList !== 'ol') { flushList(); inList = 'ol'; out.push('<ol>'); }
+        out.push(`<li>${formatInline(olMatch[1])}</li>`);
+        continue;
+      }
+
+      flushList();
+      paraBuf.push(trimmed);
+    }
+
+    flushPara(); flushList(); flushTable();
+    return out.join('\n');
+  }
+
+  async function openDocReader(relPath, targetSlug = '', highlightQuery = '') {
+    switchHall('classics', true);
+    document.getElementById('docsListContainer').style.display = 'none';
+    const shell = document.getElementById('readerShell');
+    shell.classList.add('open');
+    document.getElementById('readerTopTitle').textContent = '正在载入文献...';
+    document.getElementById('readerArticle').innerHTML = '<p style="color:var(--muted);">正在读取全文数据...</p>';
+
+    try {
+      const resp = await fetch('/api/doc?path=' + encodeURIComponent(relPath));
+      if (!resp.ok) throw new Error('文献读取失败');
+      const doc = await resp.json();
+      currentDoc = doc;
+
+      document.getElementById('readerTopTitle').textContent = doc.title;
+      document.getElementById('btnDownloadMd').href = fileUrl(doc.relPath, true);
+      document.getElementById('readerMetaBanner').innerHTML =
+        `<div><b>文献名称：</b>${escHtml(doc.title)}　｜　<b>作者/编纂：</b>${escHtml(doc.author)}${doc.era ? '（' + escHtml(doc.era) + '）' : ''}　｜　<b>字数：</b>${doc.charCount.toLocaleString()} 字</div>` +
+        `<div style="margin-top:4px;opacity:0.88;"><b>馆藏路径：</b><code>${escHtml(doc.relPath)}</code>` +
+        (doc.sourceUrl ? `　｜　<a href="${escHtml(doc.sourceUrl)}" target="_blank" rel="noopener">查看原始底本来源 ↗</a>` : '') +
+        `</div>`;
+
+      // Render TOC
+      const tocWrap = document.getElementById('readerTocList');
+      tocWrap.innerHTML = '';
+      if (doc.toc.length === 0) {
+        tocWrap.innerHTML = '<div style="padding:8px;color:var(--muted);font-size:12.5px;">本文献无分节标题</div>';
+      } else {
+        doc.toc.forEach(item => {
+          const a = document.createElement('a');
+          a.className = `toc-item toc-lvl-${item.level}`;
+          a.textContent = item.text;
+          a.onclick = (e) => {
+            e.preventDefault();
+            const el = document.getElementById(item.slug);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          tocWrap.appendChild(a);
+        });
+      }
+
+      // Render Article
+      const article = document.getElementById('readerArticle');
+      article.style.fontSize = readerFontSize + 'px';
+      article.innerHTML = renderMarkdownToHtml(doc.content, doc.relPath);
+
+      // Intercept internal archive links inside Markdown
+      article.querySelectorAll('[data-archive-link]').forEach(a => {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          const target = a.getAttribute('data-archive-link');
+          if (!target) return;
+          const lower = target.toLowerCase();
+          if (lower.endsWith('.md')) {
+            openDocReader(target);
+          } else if (lower.endsWith('.pdf')) {
+            const matchedBook = BOOKS.find(b => b.relPath.toLowerCase() === lower);
+            openPdfModal(matchedBook || { id: 'PDF', title: target.split('/').pop(), relPath: target, author: '', era: '', sizeMB: '' });
+          } else if (lower.endsWith('.jpg') || lower.endsWith('.png')) {
+            const pIdx = PHOTOS.findIndex(p => p.relPath === target || p.annotatedRelPath === target);
+            if (pIdx >= 0) openPhotoModal(pIdx, PHOTOS);
+            else window.open(fileUrl(target), '_blank');
+          } else {
+            window.open(fileUrl(target), '_blank');
+          }
+        });
+      });
+
+      document.getElementById('readerScrollCol').scrollTop = 0;
+
+      if (highlightQuery) {
+        document.getElementById('readerFindInput').value = highlightQuery;
+        applyInDocHighlight(highlightQuery, !targetSlug);
+      } else {
+        document.getElementById('readerFindInput').value = '';
+        document.getElementById('readerFindCount').textContent = '';
+      }
+
+      if (targetSlug) {
+        setTimeout(() => {
+          const targetEl = document.getElementById(targetSlug);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+    } catch (err) {
+      document.getElementById('readerArticle').innerHTML = `<p style="color:var(--rose);">载入失败：${escHtml(err.message)}</p>`;
+    }
+  }
+
+  function clearInDocHighlights() {
+    const article = document.getElementById('readerArticle');
+    article.querySelectorAll('mark.hl').forEach(m => {
+      const parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+    highlightMarks = [];
+    currentMarkIdx = -1;
+    document.getElementById('readerFindCount').textContent = '';
+  }
+
+  function applyInDocHighlight(query, autoJump = true) {
+    clearInDocHighlights();
+    const q = (query || '').trim();
+    if (!q) return;
+    const article = document.getElementById('readerArticle');
+    const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(escaped, 'gi');
+
+    const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    textNodes.forEach(node => {
+      if (!node.nodeValue || !regex.test(node.nodeValue)) return;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let lastIdx = 0;
+      let match;
+      while ((match = regex.exec(node.nodeValue)) !== null) {
+        if (match.index > lastIdx) {
+          frag.appendChild(document.createTextNode(node.nodeValue.slice(lastIdx, match.index)));
+        }
+        const mark = document.createElement('mark');
+        mark.className = 'hl';
+        mark.textContent = match[0];
+        frag.appendChild(mark);
+        highlightMarks.push(mark);
+        lastIdx = match.index + match[0].length;
+        if (highlightMarks.length >= 500) break;
+      }
+      if (lastIdx < node.nodeValue.length) {
+        frag.appendChild(document.createTextNode(node.nodeValue.slice(lastIdx)));
+      }
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    if (highlightMarks.length > 0) {
+      currentMarkIdx = 0;
+      focusHighlightMark(0, autoJump);
+    } else {
+      document.getElementById('readerFindCount').textContent = '0 处';
+    }
+  }
+
+  function focusHighlightMark(idx, scroll = true) {
+    if (!highlightMarks.length) return;
+    highlightMarks.forEach(m => m.classList.remove('current'));
+    currentMarkIdx = (idx + highlightMarks.length) % highlightMarks.length;
+    const active = highlightMarks[currentMarkIdx];
+    active.classList.add('current');
+    document.getElementById('readerFindCount').textContent = `${currentMarkIdx + 1}/${highlightMarks.length}`;
+    if (scroll) active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.getElementById('btnReaderBack').onclick = () => {
+    currentDoc = null;
+    document.getElementById('readerShell').classList.remove('open');
+    document.getElementById('docsListContainer').style.display = 'block';
+  };
+  document.getElementById('readerFindInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const val = e.target.value.trim();
+      if (highlightMarks.length > 0 && val.toLowerCase() === (highlightMarks[0]?.textContent || '').toLowerCase()) {
+        focusHighlightMark(currentMarkIdx + 1);
+      } else {
+        applyInDocHighlight(val, true);
+      }
+    }
+  });
+  document.getElementById('btnFindNext').onclick = () => {
+    const val = document.getElementById('readerFindInput').value.trim();
+    if (!highlightMarks.length && val) applyInDocHighlight(val, true);
+    else focusHighlightMark(currentMarkIdx + 1);
+  };
+  document.getElementById('btnFindPrev').onclick = () => focusHighlightMark(currentMarkIdx - 1);
+  document.getElementById('btnFontInc').onclick = () => {
+    readerFontSize = Math.min(24, readerFontSize + 2);
+    document.getElementById('readerArticle').style.fontSize = readerFontSize + 'px';
+  };
+  document.getElementById('btnFontDec').onclick = () => {
+    readerFontSize = Math.max(13, readerFontSize - 2);
+    document.getElementById('readerArticle').style.fontSize = readerFontSize + 'px';
+  };
+  document.getElementById('btnPaperToggle').onclick = () => {
+    paperMode = !paperMode;
+    document.getElementById('readerShell').classList.toggle('paper-mode', paperMode);
+    document.getElementById('btnPaperToggle').textContent = paperMode ? '深墨夜间' : '宣纸护眼';
+  };
+
+  /* ================= HALL 3: PDF READING ROOM ================= */
+  function classifyBookGroup(b) {
+    if (b.fileType !== 'pdf') return 'NON_PDF';
+    if (b.relPath.includes('传统十五音')) return '清刻《雅俗通十五音》全八册';
+    if (b.relPath.includes('近代厦英辞典')) return '近代厦英辞典与白话字教材';
+    if (b.relPath.includes('03_西文与日文')) return '海关年报·西文与日文厦门专书';
+    return '明清刻本与民俗风物专书';
+  }
+
+  function buildBookCats() {
+    const pdfCount = BOOKS.filter(b => b.fileType === 'pdf').length;
+    const cats = [
+      { key: 'PDF_ALL', label: `★ 馆藏原版 PDF 善本 (${pdfCount})`, special: true },
+      { key: '清刻《雅俗通十五音》全八册', label: `清刻《雅俗通十五音》全八册 (${BOOKS.filter(b => classifyBookGroup(b) === '清刻《雅俗通十五音》全八册').length})` },
+      { key: '近代厦英辞典与白话字教材', label: `近代厦英辞典与白话字教材 (${BOOKS.filter(b => classifyBookGroup(b) === '近代厦英辞典与白话字教材').length})` },
+      { key: '海关年报·西文与日文厦门专书', label: `海关年报·西人纪实与日文调查 (${BOOKS.filter(b => classifyBookGroup(b) === '海关年报·西文与日文厦门专书').length})` },
+      { key: '明清刻本与民俗风物专书', label: `古籍刻本与西方汉学民俗 (${BOOKS.filter(b => classifyBookGroup(b) === '明清刻本与民俗风物专书').length})` },
+      { key: 'ALL_CATALOG', label: `全部登记书目台账 (${BOOKS.length})` }
+    ];
+
+    const wrap = document.getElementById('bookCatPills');
+    wrap.innerHTML = '';
+    cats.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'pill' + (c.special ? ' special' : '') + (activeBookCat === c.key ? ' active' : '');
+      b.textContent = c.label;
+      b.onclick = () => {
+        activeBookCat = c.key;
+        buildBookCats();
+        renderBooks();
+      };
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderBooks() {
+    const q = document.getElementById('bookSearchInput').value.trim().toLowerCase();
+    const list = BOOKS.filter(b => {
+      if (activeBookCat === 'PDF_ALL' && b.fileType !== 'pdf') return false;
+      if (activeBookCat !== 'PDF_ALL' && activeBookCat !== 'ALL_CATALOG' && classifyBookGroup(b) !== activeBookCat) return false;
+      if (!q) return true;
+      const hay = [b.id, b.title, b.author, b.era, b.category, b.language, b.summary].join(' ').toLowerCase();
+      return q.split(/\s+/).every(t => hay.includes(t));
+    });
+
+    document.getElementById('bookStatsText').textContent =
+      `当前展示 ${list.length} 部馆藏文献书目`;
+
+    const grid = document.getElementById('booksGrid');
+    grid.innerHTML = '';
+    list.forEach(b => {
+      const card = document.createElement('div');
+      card.className = 'book-card';
+
+      let badgeHtml = '';
+      if (b.fileType === 'pdf') badgeHtml = `<span class="type-badge type-pdf">PDF 原书扫描 · ${b.sizeMB} MB</span>`;
+      else if (b.fileType === 'md') badgeHtml = `<span class="type-badge type-md">MD 点校全文 · ${escHtml(b.editionOrSize)}</span>`;
+      else badgeHtml = `<span class="type-badge type-offline">线下馆藏索引</span>`;
+
+      let actionsHtml = '';
+      if (b.fileType === 'pdf') {
+        actionsHtml =
+          `<button class="btn btn-sm btn-gold" data-open-pdf="${escHtml(b.id)}">📖 站内在线阅览</button>` +
+          `<a class="btn btn-sm" href="${fileUrl(b.relPath)}" target="_blank" rel="noopener">↗ 新标签页全屏</a>` +
+          `<a class="btn btn-sm" href="${fileUrl(b.relPath, true)}" download>⬇ 下载 (${b.sizeMB}M)</a>` +
+          (b.sourceUrl ? `<a class="btn btn-sm" href="${escHtml(b.sourceUrl)}" target="_blank" rel="noopener">原馆藏</a>` : '');
+      } else if (b.fileType === 'md') {
+        actionsHtml =
+          `<button class="btn btn-sm btn-gold" data-open-md="${escHtml(b.relPath)}">📜 打开点校全文阅读器</button>` +
+          `<a class="btn btn-sm" href="${fileUrl(b.relPath, true)}" download>⬇ 下载 MD</a>` +
+          (b.sourceUrl ? `<a class="btn btn-sm" href="${escHtml(b.sourceUrl)}" target="_blank" rel="noopener">底本来源</a>` : '');
+      } else {
+        actionsHtml = `<span style="font-size:12px;color:var(--muted);">${escHtml(b.status)}（详见厦门市图书馆特藏）</span>`;
+      }
+
+      card.innerHTML =
+        `<div class="book-top">` +
+          `<span class="book-id">${escHtml(b.id)} · ${escHtml(b.category)}</span>` +
+          badgeHtml +
+        `</div>` +
+        `<h3 class="book-title">${escHtml(b.title)}</h3>` +
+        `<div class="book-meta">${escHtml(b.author)} ｜ ${escHtml(b.era)} ｜ ${escHtml(b.language)}</div>` +
+        `<div class="book-summary">${escHtml(b.summary)}</div>` +
+        `<div class="book-actions">${actionsHtml}</div>`;
+
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll('[data-open-pdf]').forEach(btn => {
+      btn.onclick = () => {
+        const book = BOOKS.find(x => x.id === btn.getAttribute('data-open-pdf'));
+        if (book) openPdfModal(book);
+      };
+    });
+    grid.querySelectorAll('[data-open-md]').forEach(btn => {
+      btn.onclick = () => openDocReader(btn.getAttribute('data-open-md'));
+    });
+  }
+
+  document.getElementById('bookSearchInput').addEventListener('input', renderBooks);
+
+  function openPdfModal(book) {
+    const url = fileUrl(book.relPath);
+    document.getElementById('pdfModalId').textContent = book.id || 'PDF';
+    document.getElementById('pdfModalTitle').textContent = book.title;
+    document.getElementById('pdfModalMeta').textContent =
+      [book.author, book.era, book.sizeMB ? book.sizeMB + ' MB' : ''].filter(Boolean).join(' · ');
+    document.getElementById('pdfOpenTab').href = url;
+    document.getElementById('pdfDownloadBtn').href = fileUrl(book.relPath, true);
+
+    const srcBtn = document.getElementById('pdfSourceBtn');
+    if (book.sourceUrl) {
+      srcBtn.href = book.sourceUrl;
+      srcBtn.style.display = 'inline-flex';
+    } else {
+      srcBtn.style.display = 'none';
+    }
+
+    document.getElementById('pdfFrame').src = url;
+    document.getElementById('pdfModal').classList.add('open');
+  }
+
+  function closePdfModal() {
+    document.getElementById('pdfModal').classList.remove('open');
+    document.getElementById('pdfFrame').src = 'about:blank';
+  }
+  document.getElementById('btnPdfClose').onclick = closePdfModal;
+
+  /* ================= HALL 4: UNIFIED FULL-TEXT SEARCH ================= */
+  function buildHotChips() {
+    const wrap = document.getElementById('hotSearchChips');
+    wrap.innerHTML = '';
+    HOT_KEYWORDS.forEach(kw => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill';
+      b.textContent = kw;
+      b.onclick = () => {
+        document.getElementById('globalSearchInput').value = kw;
+        runGlobalSearch(kw);
+      };
+      wrap.appendChild(b);
+    });
+  }
+
+  function highlightTermsHtml(text, terms) {
+    let html = escHtml(text);
+    (terms || []).forEach(t => {
+      if (!t) return;
+      const escaped = escHtml(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      html = html.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="hl">$1</mark>');
+    });
+    return html;
+  }
+
+  async function runGlobalSearch(rawQ) {
+    const q = (rawQ || '').trim();
+    switchHall('search');
+    if (!q) {
+      document.getElementById('searchResultSummary').textContent = '点击上方热门专题词，或在右上角输入任意老厦门地名、人物、民俗、饮食、方言词汇进行跨库检索。';
+      document.getElementById('searchResultsBody').innerHTML = '';
+      return;
+    }
+
+    document.getElementById('searchResultSummary').textContent = `正在全库检索「${q}」...`;
+    try {
+      const resp = await fetch('/api/search?q=' + encodeURIComponent(q));
+      const data = await resp.json();
+      const totalHits = data.photos.length + data.docs.length + data.books.length;
+      document.getElementById('searchResultSummary').innerHTML =
+        `<span>检索词「<strong style="color:var(--gold-bright);">${escHtml(q)}</strong>」共命中 <strong>${totalHits}</strong> 项馆藏：影像与古图 ${data.photos.length} 幅 · 古籍与考证全文 ${data.docs.length} 部 · 专书与 PDF 台账 ${data.books.length} 条</span>`;
+
+      const container = document.getElementById('searchResultsBody');
+      container.innerHTML = '';
+
+      // 1. Docs full-text hits
+      if (data.docs.length > 0) {
+        const sec = document.createElement('div');
+        sec.className = 'search-section';
+        sec.innerHTML = `<h3 class="search-sec-title"><span>📜 方志古籍与专题考证全文命中（${data.docs.length} 部）</span></h3>`;
+        const listEl = document.createElement('div');
+        listEl.className = 'hit-doc-list';
+        data.docs.forEach(d => {
+          const card = document.createElement('div');
+          card.className = 'hit-doc-card';
+          const firstSlug = (d.snippets && d.snippets[0] && d.snippets[0].slug) || '';
+          card.onclick = () => openDocReader(d.relPath, firstSlug, data.terms[0] || q);
+          const snipsHtml = (d.snippets || []).map(sn =>
+            `<div class="hit-snippet">` +
+              (sn.heading ? `<div class="hit-chap">📍 章节：${escHtml(sn.heading)}</div>` : '') +
+              `<div>${highlightTermsHtml(sn.text, data.terms)}</div>` +
+            `</div>`
+          ).join('');
+          card.innerHTML =
+            `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">` +
+              `<div><span class="tag-cat" style="margin-right:8px;">${escHtml(d.folderLabel)}</span><strong style="font-size:15.5px;color:#fff;">${highlightTermsHtml(d.title, data.terms)}</strong></div>` +
+              `<span style="font-size:12.5px;color:var(--gold);font-weight:700;">全文出现 ${d.matchCount} 处 · 点击定位阅读 →</span>` +
+            `</div>` +
+            snipsHtml;
+          listEl.appendChild(card);
+        });
+        sec.appendChild(listEl);
+        container.appendChild(sec);
+      }
+
+      // 2. Photo hits
+      if (data.photos.length > 0) {
+        const sec = document.createElement('div');
+        sec.className = 'search-section';
+        sec.innerHTML = `<h3 class="search-sec-title"><span>🖼️ 历史照片与古海图命中（${data.photos.length} 幅）</span></h3>`;
+        const grid = document.createElement('div');
+        grid.className = 'photo-grid';
+        data.photos.forEach((it, idx) => {
+          const card = document.createElement('div');
+          card.className = 'photo-card';
+          card.onclick = () => openPhotoModal(idx, data.photos);
+          const thumbSrc = it.annotatedRelPath ? fileUrl(it.annotatedRelPath) : fileUrl(it.relPath);
+          card.innerHTML =
+            `<div class="thumb-wrap">` +
+              `<img loading="lazy" src="${thumbSrc}" alt="${escHtml(it.cnTitle)}">` +
+              `<div class="badge-row"><span class="badge">${escHtml(it.catGroup)}</span><span class="badge">${escHtml(it.id)}</span></div>` +
+            `</div>` +
+            `<div class="card-body">` +
+              `<div class="card-title">${highlightTermsHtml(it.cnTitle, data.terms)}</div>` +
+              `<div class="card-meta">${escHtml(it.trueEra)} · ${highlightTermsHtml(it.modernSpot, data.terms)}</div>` +
+              `<div class="card-desc">${highlightTermsHtml(it.cnExplain, data.terms)}</div>` +
+            `</div>`;
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      }
+
+      // 3. Books / PDFs hits
+      if (data.books.length > 0) {
+        const sec = document.createElement('div');
+        sec.className = 'search-section';
+        sec.innerHTML = `<h3 class="search-sec-title"><span>📚 善本 PDF 与文献台账命中（${data.books.length} 部）</span></h3>`;
+        const grid = document.createElement('div');
+        grid.className = 'books-grid';
+        data.books.forEach(b => {
+          const card = document.createElement('div');
+          card.className = 'book-card';
+          let act = '';
+          if (b.fileType === 'pdf') {
+            act = `<button class="btn btn-sm btn-gold" data-s-pdf="${escHtml(b.id)}">📖 站内在线阅览 PDF (${b.sizeMB}M)</button>`;
+          } else if (b.fileType === 'md') {
+            act = `<button class="btn btn-sm btn-gold" data-s-md="${escHtml(b.relPath)}">📜 阅读点校全文</button>`;
+          }
+          card.innerHTML =
+            `<div class="book-top"><span class="book-id">${escHtml(b.id)} · ${escHtml(b.category)}</span></div>` +
+            `<h4 class="book-title">${highlightTermsHtml(b.title, data.terms)}</h4>` +
+            `<div class="book-meta">${highlightTermsHtml(b.author, data.terms)} · ${escHtml(b.era)}</div>` +
+            `<div class="book-summary">${highlightTermsHtml(b.summary, data.terms)}</div>` +
+            (act ? `<div class="book-actions">${act}</div>` : '');
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+        container.appendChild(sec);
+
+        container.querySelectorAll('[data-s-pdf]').forEach(btn => {
+          btn.onclick = () => {
+            const bk = BOOKS.find(x => x.id === btn.getAttribute('data-s-pdf'));
+            if (bk) openPdfModal(bk);
+          };
+        });
+        container.querySelectorAll('[data-s-md]').forEach(btn => {
+          btn.onclick = () => openDocReader(btn.getAttribute('data-s-md'), '', data.terms[0] || q);
+        });
+      }
+
+      if (totalHits === 0) {
+        container.innerHTML = `<div style="padding:40px;text-align:center;color:var(--muted);">未找到包含「${escHtml(q)}」的记录，试试用繁体异体、闽南语习惯用字（如“蛎”“篔”“枋”）或更短的关键词检索。</div>`;
+      }
+    } catch (err) {
+      document.getElementById('searchResultSummary').textContent = '检索出错：' + err.message;
+    }
+  }
+
+  document.getElementById('globalSearchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    runGlobalSearch(document.getElementById('globalSearchInput').value);
+  });
+
+  // Global keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('pdfModal').classList.contains('open')) {
+      if (e.key === 'Escape') closePdfModal();
+      return;
+    }
+    if (document.getElementById('photoModal').classList.contains('open')) {
+      if (e.key === 'Escape') document.getElementById('photoModal').classList.remove('open');
+      if (e.key === 'ArrowLeft' && currentPhotoIdx > 0) openPhotoModal(currentPhotoIdx - 1);
+      if (e.key === 'ArrowRight' && currentPhotoIdx < filteredPhotos.length - 1) openPhotoModal(currentPhotoIdx + 1);
+    }
+  });
+
+  /* ================= INITIALIZE ================= */
+  async function init() {
+    buildHotChips();
+    try {
+      const resp = await fetch('/api/catalog');
+      const data = await resp.json();
+      PHOTOS = data.photos || [];
+      BOOKS = data.books || [];
+      DOCS = data.docs || [];
+
+      const pdfCnt = BOOKS.filter(b => b.fileType === 'pdf').length;
+      const annCnt = PHOTOS.filter(p => p.annotatedRelPath).length;
+
+      document.getElementById('navCountPhotos').textContent = PHOTOS.length;
+      document.getElementById('navCountDocs').textContent = DOCS.length;
+      document.getElementById('navCountPdfs').textContent = pdfCnt;
+      document.getElementById('headerSummaryStats').textContent =
+        `全库馆藏：${PHOTOS.length} 幅历史影像（含 ${annCnt} 幅中文精标） · ${DOCS.length} 部点校古籍与考证 · ${pdfCnt} 部原版 PDF 善本`;
+
+      buildPhotoCats();
+      renderPhotos();
+      buildDocCats();
+      renderDocsList();
+      buildBookCats();
+      renderBooks();
+      runGlobalSearch('');
+
+      const hash = (location.hash || '').replace(/^#/, '');
+      if (['photos', 'classics', 'pdfs', 'search'].includes(hash)) {
+        switchHall(hash, true);
+      }
+    } catch (err) {
+      document.getElementById('headerSummaryStats').textContent = '数据加载失败：' + err.message;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "oldamoy-archive",
+  "version": "1.0.0",
+  "description": "老厦门（Old Amoy）历史文献与影像数字档案馆 - oldamoy.cloud.run",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo \"Static assets and data ready\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}
