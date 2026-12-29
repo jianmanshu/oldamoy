@@ -1,6 +1,7 @@
 'use strict';
 
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -10,6 +11,10 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
 const ARCHIVE_PASSCODE = (process.env.ARCHIVE_PASSCODE || '').trim();
+const REMOTE_ARCHIVE_BASE_URL = (
+  process.env.REMOTE_ARCHIVE_BASE_URL ||
+  'https://raw.githubusercontent.com/jianmanshu/oldamoy/main'
+).replace(/\/+$/, '');
 
 // Cloud Run HTTP/1.1 non-chunked response limit is 32 MiB.
 // Keep fixed-length responses <= 24 MiB and Range chunks <= 8 MiB;
@@ -264,8 +269,48 @@ let BOOKS = [];
 let DOCS = []; // includes content in memory (~2.6 MB total)
 let DOCS_PUBLIC = []; // metadata without full markdown content
 let DOC_BY_PATH = new Map();
+let REMOTE_FILES_BY_NFC = new Map();
+
+function resolveRemoteArchiveFile(relPathInput) {
+  if (!relPathInput || typeof relPathInput !== 'string') return null;
+  const normalizedRel = relPathInput.replace(/\\/g, '/').replace(/^\/+/, '');
+  if (!normalizedRel || normalizedRel.includes('\0')) return null;
+
+  const segments = normalizedRel.split('/').filter(Boolean);
+  if (segments.length === 0) return null;
+  if (segments.some(s => s === '.' || s === '..' || s.startsWith('.'))) return null;
+
+  const top = segments[0];
+  const isAllowedTop =
+    top === 'README.md' ||
+    ALLOWED_TOP_PREFIXES.some(prefix => top.startsWith(prefix));
+  if (!isAllowedTop) return null;
+
+  const entry = REMOTE_FILES_BY_NFC.get(segments.join('/').normalize('NFC'));
+  if (!entry) return null;
+  return {
+    remote: true,
+    relPath: entry.relPath,
+    stat: {
+      size: entry.sizeBytes,
+      mtimeMs: entry.mtimeMs || 0
+    }
+  };
+}
 
 function buildArchiveIndex() {
+  // 0. Load remote asset manifest (for large files streamed from GitHub raw when omitted from container image)
+  REMOTE_FILES_BY_NFC.clear();
+  const remoteManifestPath = path.join(ROOT_DIR, 'data', 'remote-files.json');
+  if (fs.existsSync(remoteManifestPath)) {
+    const manifestObj = JSON.parse(fs.readFileSync(remoteManifestPath, 'utf8'));
+    for (const [nfcKey, entry] of Object.entries(manifestObj)) {
+      if (entry && entry.relPath) {
+        REMOTE_FILES_BY_NFC.set(nfcKey.normalize('NFC'), entry);
+      }
+    }
+  }
+
   // 1. Load Photos
   const photosPath = path.join(ROOT_DIR, 'data', 'photos.json');
   if (fs.existsSync(photosPath)) {
@@ -284,7 +329,7 @@ function buildArchiveIndex() {
       if (!r[0]) continue;
       const rawRel = (r[1] || '').trim().replace(/\\/g, '/');
       const isOffline = !rawRel || rawRel.startsWith('（');
-      const resolvedFile = isOffline ? null : resolveArchiveFile(rawRel);
+      const resolvedFile = isOffline ? null : (resolveArchiveFile(rawRel) || resolveRemoteArchiveFile(rawRel));
       const actualRel = resolvedFile ? resolvedFile.relPath : (isOffline ? '' : rawRel);
       const lowerRel = actualRel.toLowerCase();
       let fileType = 'offline';
@@ -645,6 +690,148 @@ function serveArchiveMedia(req, res, resolvedInfo, forceDownload) {
   stream.pipe(res);
 }
 
+// Stream archive binary/media files from GitHub raw when omitted from container image
+function proxyRemoteArchiveMedia(req, res, remoteInfo, forceDownload) {
+  const { relPath, stat } = remoteInfo;
+  const total = stat.size;
+  const ext = path.extname(relPath).toLowerCase();
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const fileName = path.basename(relPath);
+  const encodedName = encodeURIComponent(fileName);
+  const disposition = forceDownload
+    ? `attachment; filename*=UTF-8''${encodedName}`
+    : `inline; filename*=UTF-8''${encodedName}`;
+  const etag = `W/"${total.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+
+  if (!req.headers.range && req.headers['if-none-match'] === etag) {
+    res.writeHead(304, { ETag: etag });
+    res.end();
+    return;
+  }
+
+  const baseHeaders = {
+    'Content-Type': contentType,
+    'Accept-Ranges': 'bytes',
+    'Content-Disposition': disposition,
+    'Cache-Control': 'public, max-age=86400',
+    'ETag': etag,
+    'X-Total-Bytes': String(total)
+  };
+
+  if (req.method === 'HEAD') {
+    if (total <= CHUNKED_THRESHOLD_BYTES) {
+      baseHeaders['Content-Length'] = total;
+    }
+    res.writeHead(200, baseHeaders);
+    res.end();
+    return;
+  }
+
+  let rangeSpec = null;
+  let respStatus = 200;
+  let respHeaders = Object.assign({}, baseHeaders);
+
+  const rangeHeader = req.headers.range;
+  if (rangeHeader && rangeHeader.startsWith('bytes=')) {
+    const parts = rangeHeader.replace(/bytes=/, '').split(',')[0].trim().split('-');
+    let start = parts[0] ? parseInt(parts[0], 10) : NaN;
+    let end = parts[1] ? parseInt(parts[1], 10) : NaN;
+
+    if (Number.isNaN(start) && !Number.isNaN(end)) {
+      const suffixLen = Math.min(end, MAX_RANGE_CHUNK_BYTES);
+      start = Math.max(0, total - suffixLen);
+      end = total - 1;
+    } else {
+      if (Number.isNaN(start) || start < 0) start = 0;
+      if (Number.isNaN(end) || end >= total) {
+        end = total > CHUNKED_THRESHOLD_BYTES
+          ? Math.min(total - 1, start + MAX_RANGE_CHUNK_BYTES - 1)
+          : total - 1;
+      } else if (end - start + 1 > CHUNKED_THRESHOLD_BYTES) {
+        end = start + MAX_RANGE_CHUNK_BYTES - 1;
+      }
+    }
+
+    if (start >= total || start > end) {
+      res.writeHead(416, {
+        'Content-Range': `bytes */${total}`,
+        'Content-Type': 'text/plain; charset=utf-8'
+      });
+      res.end('Requested Range Not Satisfiable');
+      return;
+    }
+
+    const chunkSize = end - start + 1;
+    rangeSpec = `bytes=${start}-${end}`;
+    respStatus = 206;
+    respHeaders = Object.assign({}, baseHeaders, {
+      'Content-Range': `bytes ${start}-${end}/${total}`,
+      'Content-Length': chunkSize
+    });
+  } else if (total <= CHUNKED_THRESHOLD_BYTES) {
+    respHeaders['Content-Length'] = total;
+  }
+
+  const encodedPath = relPath.split('/').map(encodeURIComponent).join('/');
+  const initialUrl = `${REMOTE_ARCHIVE_BASE_URL}/${encodedPath}`;
+
+  function fetchUpstream(targetUrl, redirectsLeft) {
+    const u = new URL(targetUrl);
+    const client = u.protocol === 'http:' ? http : https;
+    const upHeaders = { 'User-Agent': 'OldAmoy-Archive/1.0' };
+    if (rangeSpec) upHeaders['Range'] = rangeSpec;
+
+    const upReq = client.get(u, { headers: upHeaders }, (upRes) => {
+      if ([301, 302, 307, 308].includes(upRes.statusCode) && upRes.headers.location && redirectsLeft > 0) {
+        upRes.resume();
+        const nextUrl = new URL(upRes.headers.location, u).toString();
+        fetchUpstream(nextUrl, redirectsLeft - 1);
+        return;
+      }
+
+      if (upRes.statusCode !== 200 && upRes.statusCode !== 206) {
+        upRes.resume();
+        if (!res.headersSent) {
+          res.writeHead(upRes.statusCode === 404 ? 404 : 502, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end(upRes.statusCode === 404 ? 'Archive File Not Found' : 'Upstream Archive Unavailable');
+        }
+        return;
+      }
+
+      if (respStatus === 206 && upRes.statusCode === 200) {
+        // Upstream ignored Range; serve full stream safely
+        delete respHeaders['Content-Range'];
+        if (total > CHUNKED_THRESHOLD_BYTES) {
+          delete respHeaders['Content-Length'];
+        } else {
+          respHeaders['Content-Length'] = total;
+        }
+        res.writeHead(200, respHeaders);
+      } else {
+        res.writeHead(respStatus, respHeaders);
+      }
+
+      req.on('close', () => upRes.destroy());
+      upRes.on('error', () => {
+        if (!res.writableEnded) res.destroy();
+      });
+      upRes.pipe(res);
+    });
+
+    upReq.on('error', () => {
+      if (!res.headersSent) {
+        res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Upstream Archive Unavailable');
+      } else if (!res.writableEnded) {
+        res.destroy();
+      }
+    });
+    req.on('close', () => upReq.destroy());
+  }
+
+  fetchUpstream(initialUrl, 3);
+}
+
 function checkOptionalAuth(req, res) {
   if (!ARCHIVE_PASSCODE) return true;
   const auth = req.headers.authorization || '';
@@ -727,14 +914,19 @@ const server = http.createServer((req, res) => {
         res.end('Bad Request');
         return;
       }
+      const forceDownload = parsedUrl.searchParams.get('download') === '1';
       const resolved = resolveArchiveFile(decodedRel);
-      if (!resolved) {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('Archive File Not Found');
+      if (resolved) {
+        serveArchiveMedia(req, res, resolved, forceDownload);
         return;
       }
-      const forceDownload = parsedUrl.searchParams.get('download') === '1';
-      serveArchiveMedia(req, res, resolved, forceDownload);
+      const remoteResolved = resolveRemoteArchiveFile(decodedRel);
+      if (remoteResolved) {
+        proxyRemoteArchiveMedia(req, res, remoteResolved, forceDownload);
+        return;
+      }
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Archive File Not Found');
       return;
     }
 
@@ -749,6 +941,11 @@ const server = http.createServer((req, res) => {
       const resolved = resolveArchiveFile(decodedRootPath);
       if (resolved) {
         serveArchiveMedia(req, res, resolved, false);
+        return;
+      }
+      const remoteResolved = resolveRemoteArchiveFile(decodedRootPath);
+      if (remoteResolved) {
+        proxyRemoteArchiveMedia(req, res, remoteResolved, false);
         return;
       }
     }
