@@ -548,7 +548,7 @@
     "cnTitle": "1915年日本铁道院中英双语《厦门岛全图》（填海前篔筜港）",
     "trueEra": "1915年（民国四年）",
     "modernSpot": "厦门本岛全域与鼓浪屿",
-    "cnExplain": "一眼看懂百年厦门地理沧桑的必看地图！图中最震撼的细节是：1970年兴建篔筜西堤之前，今篔筜湖与白鹭洲是一片深入厦门岛西部直抵「江头（Kang-tau）」的巨大天然海湾（篔筜港）；北端「高崎（Ko-ki）」尚未修高集海堤；市区仅集中在西南角「AMOY 厦门」及「水仙宫（Chwi-seng-keng）」「厦门港」「南普陀」一带，岛内多为村社田野。建议配合【中文标注版】阅读。 配有本库第14幅【禾山枋湖（方湖）与庆湖保周边古社方位中文对比标注图】。",
+    "cnExplain": "一眼看懂百年厦门地理沧桑的必看地图！图中最震撼的细节是：1970年兴建篔筜西堤之前，今篔筜湖与白鹭洲是一片深入厦门岛西部直抵「江头（Kang-tau）」的巨大天然海湾（篔筜港）；北端「高崎（Ko-ki）」尚未修高集海堤；市区仅集中在西南角「AMOY 厦门」及「水仙宫（Chwi-seng-keng）」「厦门港」「南普陀」一带，岛内多为村社田野。建议配合【中文标注版】阅读。",
     "rawCaption": "Xiamen and Gulangyu Island in 1915",
     "creator": "Imperial Japanese Gov't Railways. Tokyo.",
     "source": "Wikimedia Commons",
@@ -1168,7 +1168,7 @@
     "cnTitle": "1958年11月《金门与厦门局势详图》",
     "trueEra": "1958年11月（八二三炮战时期）",
     "modernSpot": "厦门本岛东岸（五通、何厝、曾厝垵）与大小金门、大担二担海域",
-    "cnExplain": "在1954年AMS地形图底图上截取的1958年11月厦金海峡详图，直观展现厦门岛东南部与烈屿（小金门）、大担岛、大金门咫尺相望的地理关系。 配有本库第14幅【禾山枋湖（方湖）与庆湖保周边古社方位1915/1958双图对比标注版】（搜索「枋湖」或「方湖」可直接定位）。",
+    "cnExplain": "在1954年AMS地形图底图上截取的1958年11月厦金海峡详图，直观展现厦门岛东南部与烈屿（小金门）、大担岛、大金门咫尺相望的地理关系。",
     "rawCaption": "Map of Amoy and Surroundings 1954",
     "creator": "Army Map Service (PV), Corps of Engineers 1954",
     "source": "Wikimedia Commons",
@@ -1176,7 +1176,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMap_of_Kinmen_and_Xiamen_in_November_1958_detail%2C_from-_Txu-oclc-10552568-ng50-15_(cropped).jpg",
     "license": "Public domain",
     "sizeKB": 1258.1,
-    "annotatedRelPath": "06_考证笔记与专题研究/核心古图与老照片中文标注图/14_1915与1958历史地图中的厦门禾山枋湖与庆湖保村落方位图_中文标注版.jpg",
+    "annotatedRelPath": "",
     "isNegative": false
   },
   {
@@ -2662,7 +2662,7 @@
   {
     "id": "PH-0134",
     "targetFolder": "08_厦门人文民俗与艺文\\历史人文与民俗影像",
-    "catGroup": "厦门人文与民俗信仰",
+    "catGroup": "厦门人文与历史建筑",
     "fileName": "1848_中国第一座华人新教教堂厦门新街礼拜堂原貌_InAndAboutAmoy页243.jpg",
     "relPath": "08_厦门人文民俗与艺文/历史人文与民俗影像/1848_中国第一座华人新教教堂厦门新街礼拜堂原貌_InAndAboutAmoy页243.jpg",
     "cnTitle": "1848年落成《中国大陆第一座供华人礼拜的新教教堂——厦门新街礼拜堂》早期历史原貌",
@@ -2682,7 +2682,7 @@
   {
     "id": "PH-0135",
     "targetFolder": "08_厦门人文民俗与艺文\\历史人文与民俗影像",
-    "catGroup": "厦门人文与民俗信仰",
+    "catGroup": "厦门人文与历史建筑",
     "fileName": "1909_麦嘉温厦门风俗志_闽南庙埕传统布袋戏掌中木偶戏台实景_页249.jpg",
     "relPath": "08_厦门人文民俗与艺文/历史人文与民俗影像/1909_麦嘉温厦门风俗志_闽南庙埕传统布袋戏掌中木偶戏台实景_页249.jpg",
     "cnTitle": "1909年麦嘉温《厦门市井生活纪实》：清末闽南庙埕传统「布袋戏（掌中木偶）」彩楼演出盛况",
@@ -2702,7 +2702,7 @@
   {
     "id": "PH-0136",
     "targetFolder": "08_厦门人文民俗与艺文\\历史人文与民俗影像",
-    "catGroup": "厦门人文与民俗信仰",
+    "catGroup": "厦门人文与历史建筑",
     "fileName": "1909_麦嘉温厦门风俗志_闽南燕尾脊庙埕野台戏与庙口讲古仙_页229.jpg",
     "relPath": "08_厦门人文民俗与艺文/历史人文与民俗影像/1909_麦嘉温厦门风俗志_闽南燕尾脊庙埕野台戏与庙口讲古仙_页229.jpg",
     "cnTitle": "1909年麦嘉温《厦门市井纪实》：闽南红砖燕尾脊庙埕「野台戏」与庙口「讲古仙」（附中文标注版）",
@@ -2722,7 +2722,7 @@
   {
     "id": "PH-0137",
     "targetFolder": "08_厦门人文民俗与艺文\\历史人文与民俗影像",
-    "catGroup": "厦门人文与民俗信仰",
+    "catGroup": "厦门人文与历史建筑",
     "fileName": "1912_清末厦门乡村农夫脚踏龙骨水车灌溉稻田实拍_InAndAboutAmoy页183.jpg",
     "relPath": "08_厦门人文民俗与艺文/历史人文与民俗影像/1912_清末厦门乡村农夫脚踏龙骨水车灌溉稻田实拍_InAndAboutAmoy页183.jpg",
     "cnTitle": "1912年《In and About Amoy》实拍：清末厦门乡村农夫脚踏龙骨水车灌溉稻田",
@@ -2742,7 +2742,7 @@
   {
     "id": "PH-0138",
     "targetFolder": "08_厦门人文民俗与艺文\\历史人文与民俗影像",
-    "catGroup": "厦门人文与民俗信仰",
+    "catGroup": "厦门人文与历史建筑",
     "fileName": "1912_清末厦门乡村传统红砖燕尾脊古厝民居_InAndAboutAmoy页121.jpg",
     "relPath": "08_厦门人文民俗与艺文/历史人文与民俗影像/1912_清末厦门乡村传统红砖燕尾脊古厝民居_InAndAboutAmoy页121.jpg",
     "cnTitle": "1912年《In and About Amoy》实拍：清末厦门岛传统红砖燕尾脊条石大厝民居",
@@ -2762,7 +2762,7 @@
   {
     "id": "PH-0139",
     "targetFolder": "08_厦门人文民俗与艺文\\历史人文与民俗影像",
-    "catGroup": "厦门人文与民俗信仰",
+    "catGroup": "厦门人文与历史建筑",
     "fileName": "1920_Gu_hongming_Commons.jpg",
     "relPath": "08_厦门人文民俗与艺文/历史人文与民俗影像/1920_Gu_hongming_Commons.jpg",
     "cnTitle": "约1920年厦门（同安）籍学贯中西文化奇才《辜鸿铭（1857–1928）》历史肖像",
@@ -2782,7 +2782,7 @@
   {
     "id": "PH-0140",
     "targetFolder": "08_厦门人文民俗与艺文\\历史人文与民俗影像",
-    "catGroup": "厦门人文与民俗信仰",
+    "catGroup": "厦门人文与历史建筑",
     "fileName": "1937_Shutong_li_Commons.jpg",
     "relPath": "08_厦门人文民俗与艺文/历史人文与民俗影像/1937_Shutong_li_Commons.jpg",
     "cnTitle": "1937年驻锡厦门南普陀、日光岩与万石岩的一代高僧《弘一法师（李叔同）》历史真容",
@@ -2802,7 +2802,7 @@
   {
     "id": "PH-0141",
     "targetFolder": "08_厦门人文民俗与艺文\\历史人文与民俗影像",
-    "catGroup": "厦门人文与民俗信仰",
+    "catGroup": "厦门人文与历史建筑",
     "fileName": "1939_Linyutang_Commons.jpg",
     "relPath": "08_厦门人文民俗与艺文/历史人文与民俗影像/1939_Linyutang_Commons.jpg",
     "cnTitle": "1939年求学鼓浪屿寻源书院、曾任厦大文科主任的文化大师《林语堂》历史肖像",

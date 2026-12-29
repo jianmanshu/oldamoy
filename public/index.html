@@ -525,11 +525,11 @@
         </button>
         <button class="hall-tab" data-hall="classics">
           <span>📜 方志古籍与考证馆</span>
-          <span class="count-chip" id="navCountDocs">31</span>
+          <span class="count-chip" id="navCountDocs">27</span>
         </button>
         <button class="hall-tab" data-hall="pdfs">
           <span>📚 善本刻本 PDF 阅览室</span>
-          <span class="count-chip" id="navCountPdfs">30</span>
+          <span class="count-chip" id="navCountPdfs">29</span>
         </button>
         <button class="hall-tab" data-hall="search">
           <span>🔍 全库联合检索</span>
@@ -558,17 +558,17 @@
           <div class="home-stat-sub">点击进入影像馆浏览全部 →</div>
         </div>
         <div class="home-stat-card" data-jump-hall="photos" data-jump-cat="ANNOTATED">
-          <div class="home-stat-num" id="homeStatAnnotated">14</div>
+          <div class="home-stat-num" id="homeStatAnnotated">13</div>
           <div class="home-stat-label">中文精标与正片还原</div>
           <div class="home-stat-sub">支持标注版 ⇄ 原图一键切换 →</div>
         </div>
         <div class="home-stat-card" data-jump-hall="classics">
-          <div class="home-stat-num" id="homeStatDocs">31</div>
+          <div class="home-stat-num" id="homeStatDocs">27</div>
           <div class="home-stat-label">点校古籍与专题考证</div>
           <div class="home-stat-sub">《厦门志》《东西洋考》等全文 →</div>
         </div>
         <div class="home-stat-card" data-jump-hall="pdfs">
-          <div class="home-stat-num" id="homeStatPdfs">30</div>
+          <div class="home-stat-num" id="homeStatPdfs">29</div>
           <div class="home-stat-label">原版扫描 PDF 善本</div>
           <div class="home-stat-sub">《十五音》《厦英大辞典》在线读 →</div>
         </div>
@@ -607,7 +607,7 @@
         <div class="portal-card" data-jump-hall="search">
           <div class="portal-icon">🔍</div>
           <div class="portal-title">全库联合检索</div>
-          <div class="portal-desc">一键横跨全部老照片图注、31 部古籍全文与 49 条善本书目，精准定位老地名、人物、民俗词条并高亮跳转正文。</div>
+          <div class="portal-desc">一键横跨全部老照片图注、27 部古籍全文与 46 条善本书目，精准定位老地名、人物、历史建筑、饮食与方言词条并高亮跳转正文。</div>
           <div class="portal-cta">打开全库联合检索 →</div>
         </div>
       </div>
@@ -817,7 +817,7 @@
 
   const HOT_KEYWORDS = [
     '鼓浪屿', '篔筜', '海后滩', '十五音', '白话字', '海蛎',
-    '工夫茶', '沙茶', '保生大帝', '送王船', '南普陀', '日光岩',
+    '工夫茶', '沙茶', '厦门港', '郑成功', '南普陀', '日光岩',
     '万巴德', '杜嘉德', '侨批', '台运'
   ];
 
@@ -886,9 +886,7 @@
     document.getElementById('homeStatPdfs').textContent = pdfBooks.length;
 
     // 1. Featured annotated photos/maps (6 iconic items)
-    const featuredPhotos = annPhotos
-      .filter(p => !String(p.annotatedRelPath || '').includes('枋湖'))
-      .slice(0, 6);
+    const featuredPhotos = annPhotos.slice(0, 6);
     const photoGrid = document.getElementById('homeFeaturedPhotos');
     photoGrid.innerHTML = '';
     featuredPhotos.forEach((it, idx) => {
@@ -962,7 +960,7 @@
     ];
     const groups = [
       '老地图与海图', '鼓浪屿专题', '晚清开埠', '民国建设', '抗战与解放前夕',
-      '厦门方言与十五音', '厦门人文与民俗信仰', '厦门饮食与茶俗市井',
+      '厦门方言与十五音', '厦门人文与历史建筑', '厦门饮食与茶俗市井',
       '人物与风俗专藏', '侨批明信片与画报'
     ];
     groups.forEach(g => {
