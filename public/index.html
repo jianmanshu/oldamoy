@@ -49,7 +49,8 @@
   .brand-row {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
   }
-  .brand-left { display: flex; align-items: center; gap: 14px; }
+  .brand-left { display: flex; align-items: center; gap: 14px; cursor: pointer; border-radius: 10px; transition: opacity 0.15s; }
+  .brand-left:hover { opacity: 0.92; }
   .brand-seal {
     width: 42px; height: 42px; border-radius: 10px;
     background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
@@ -376,12 +377,118 @@
 
   .pdf-frame { flex: 1; width: 100%; border: none; background: #1a1f2b; }
 
+  /* Home View */
+  .home-hero {
+    background: linear-gradient(135deg, #121b2d 0%, #19263e 55%, #162033 100%);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .home-hero::after {
+    content: "鷺";
+    position: absolute;
+    right: 26px;
+    top: -12px;
+    font-size: 168px;
+    font-weight: 900;
+    color: rgba(234, 179, 8, 0.06);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .home-hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; color: var(--gold-bright);
+    background: var(--gold-soft); border: 1px solid rgba(234, 179, 8, 0.38);
+    padding: 3px 11px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .home-hero-title {
+    margin: 0 0 10px; font-size: 26px; font-weight: 800; color: #fff; line-height: 1.35;
+  }
+  .home-hero-desc {
+    margin: 0 0 20px; max-width: 880px; font-size: 14.5px; color: var(--text-sec); line-height: 1.75;
+  }
+  .home-stats-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px;
+  }
+  .home-stat-card {
+    background: rgba(11, 16, 24, 0.58); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .home-stat-card:hover { transform: translateY(-2px); border-color: var(--gold); background: rgba(22, 31, 48, 0.9); }
+  .home-stat-num { font-size: 26px; font-weight: 800; color: var(--gold-bright); line-height: 1.2; }
+  .home-stat-label { font-size: 13px; font-weight: 600; color: #fff; margin-top: 4px; }
+  .home-stat-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .home-hot-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .home-section { margin-bottom: 28px; }
+  .home-sec-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .home-sec-title {
+    margin: 0; font-size: 17px; font-weight: 800; color: #fff;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .home-sec-sub { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+
+  .portal-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px;
+  }
+  .portal-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+  }
+  .portal-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 12px 26px rgba(0,0,0,0.36); }
+  .portal-icon { font-size: 24px; line-height: 1; }
+  .portal-title { font-size: 15.5px; font-weight: 700; color: #fff; margin: 2px 0 0; }
+  .portal-desc { font-size: 13px; color: var(--muted); line-height: 1.6; flex: 1; }
+  .portal-cta { font-size: 12.5px; font-weight: 700; color: var(--gold-bright); margin-top: 4px; }
+
+  .home-split-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+  }
+  .home-panel {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 13px; padding: 18px 20px;
+  }
+  .home-list { display: flex; flex-direction: column; gap: 10px; }
+  .home-list-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .home-list-item:hover { border-color: var(--gold); background: var(--surface2); }
+  .home-list-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .home-list-title { font-size: 14.5px; font-weight: 700; color: #fff; }
+  .home-list-meta { font-size: 12px; color: #fde68a; }
+  .home-list-desc {
+    font-size: 12.5px; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  @media (max-width: 1120px) {
+    .home-stats-grid, .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 960px) {
+    .home-split-grid { grid-template-columns: 1fr; }
     .modal-inner { flex-direction: column; }
     .info-col { width: 100%; max-width: 100%; height: 43vh; border-left: none; border-top: 1px solid var(--border); }
     .reader-body-wrap { flex-direction: column; height: auto; }
     .reader-toc { width: 100%; max-height: 200px; border-right: none; border-bottom: 1px solid var(--border); }
     .reader-content-col { padding: 20px 18px 44px; }
+  }
+  @media (max-width: 600px) {
+    .home-stats-grid, .portal-grid { grid-template-columns: 1fr; }
+    .home-hero { padding: 20px 18px; }
+    .home-hero-title { font-size: 21px; }
   }
 </style>
 </head>
@@ -390,7 +497,7 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="brand-row">
-      <div class="brand-left">
+      <div class="brand-left" id="brandHomeBtn" title="返回主页">
         <div class="brand-seal">鹭</div>
         <div>
           <h1 class="brand-title">
@@ -402,14 +509,17 @@
       </div>
 
       <form class="global-search-form" id="globalSearchForm">
-        <input id="globalSearchInput" class="global-search-input" type="text" placeholder="全库跨模态检索（如：篔筜、海蛎、工夫茶、十五音、枋湖、万巴德）...">
+        <input id="globalSearchInput" class="global-search-input" type="text" placeholder="全库跨模态检索（如：鼓浪屿、篔筜、海蛎、工夫茶、十五音、万巴德）...">
         <button type="submit" class="btn btn-gold">全库检索</button>
       </form>
     </div>
 
     <div class="nav-bar">
       <div class="hall-tabs">
-        <button class="hall-tab active" data-hall="photos">
+        <button class="hall-tab active" data-hall="home">
+          <span>🏛️ 主页</span>
+        </button>
+        <button class="hall-tab" data-hall="photos">
           <span>🖼️ 历史影像与古图馆</span>
           <span class="count-chip" id="navCountPhotos">148</span>
         </button>
@@ -432,8 +542,109 @@
 
 <main class="main-wrap">
 
+  <!-- HALL 0: HOME OVERVIEW -->
+  <section id="hall-home" class="hall-view active">
+    <div class="home-hero">
+      <div class="home-hero-kicker">OLD AMOY DIGITAL ARCHIVE · 明清至民国厦门一手史料库</div>
+      <h2 class="home-hero-title">跨越四百年的鹭岛记忆：古地图、老照片、地方志与闽南语善本</h2>
+      <p class="home-hero-desc">
+        系统收录厦门本岛、鼓浪屿及原同安县嘉禾里地区自 16 世纪末至 20 世纪中叶的高清古海图、晚清民国老照片、中文精标考证图、明清方志古籍全文、十五音韵书与近代西文/日文稀见善本，支持全库跨模态检索、古图十倍缩放、点校古籍站内精读与 PDF 流式阅览。
+      </p>
+
+      <div class="home-stats-grid">
+        <div class="home-stat-card" data-jump-hall="photos" data-jump-cat="ALL">
+          <div class="home-stat-num" id="homeStatPhotos">148</div>
+          <div class="home-stat-label">历史影像与古海图</div>
+          <div class="home-stat-sub">点击进入影像馆浏览全部 →</div>
+        </div>
+        <div class="home-stat-card" data-jump-hall="photos" data-jump-cat="ANNOTATED">
+          <div class="home-stat-num" id="homeStatAnnotated">14</div>
+          <div class="home-stat-label">中文精标与正片还原</div>
+          <div class="home-stat-sub">支持标注版 ⇄ 原图一键切换 →</div>
+        </div>
+        <div class="home-stat-card" data-jump-hall="classics">
+          <div class="home-stat-num" id="homeStatDocs">31</div>
+          <div class="home-stat-label">点校古籍与专题考证</div>
+          <div class="home-stat-sub">《厦门志》《东西洋考》等全文 →</div>
+        </div>
+        <div class="home-stat-card" data-jump-hall="pdfs">
+          <div class="home-stat-num" id="homeStatPdfs">30</div>
+          <div class="home-stat-label">原版扫描 PDF 善本</div>
+          <div class="home-stat-sub">《十五音》《厦英大辞典》在线读 →</div>
+        </div>
+      </div>
+
+      <div class="home-hot-row">
+        <span style="font-size:12.5px;color:var(--gold);font-weight:700;">热门史料直达：</span>
+        <div class="hot-chips" id="homeHotChips"></div>
+      </div>
+    </div>
+
+    <!-- 4 Hall Portals -->
+    <div class="home-section">
+      <div class="home-sec-head">
+        <h3 class="home-sec-title">🧭 馆藏展区导览 <span class="home-sec-sub">按史料形态快速进入对应展馆</span></h3>
+      </div>
+      <div class="portal-grid">
+        <div class="portal-card" data-jump-hall="photos" data-jump-cat="ALL">
+          <div class="portal-icon">🖼️</div>
+          <div class="portal-title">历史影像与古图馆</div>
+          <div class="portal-desc">涵盖 1644–1958 年中西古海图、汤姆森等名家晚清实拍、鼓浪屿老洋楼、侨批明信片及民俗饮食影像，支持 10 倍缩放细读。</div>
+          <div class="portal-cta">进入影像与古图馆 →</div>
+        </div>
+        <div class="portal-card" data-jump-hall="classics">
+          <div class="portal-icon">📜</div>
+          <div class="portal-title">方志古籍与考证馆</div>
+          <div class="portal-desc">收录清道光《厦门志》十六卷全本、《东西洋考》《靖海纪事》《闽中海错疏》等点校全文，内置护眼宣纸阅读器与卷目导航。</div>
+          <div class="portal-cta">进入方志古籍馆 →</div>
+        </div>
+        <div class="portal-card" data-jump-hall="pdfs">
+          <div class="portal-icon">📚</div>
+          <div class="portal-title">善本刻本 PDF 阅览室</div>
+          <div class="portal-desc">清嘉庆刻本《汇集雅俗通十五音》全八册、杜嘉德《厦英大辞典》、麦嘉温与毕腓力英文厦门专著，支持分段流式在线阅览。</div>
+          <div class="portal-cta">进入 PDF 阅览室 →</div>
+        </div>
+        <div class="portal-card" data-jump-hall="search">
+          <div class="portal-icon">🔍</div>
+          <div class="portal-title">全库联合检索</div>
+          <div class="portal-desc">一键横跨全部老照片图注、31 部古籍全文与 49 条善本书目，精准定位老地名、人物、民俗词条并高亮跳转正文。</div>
+          <div class="portal-cta">打开全库联合检索 →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Annotated Maps & Photos -->
+    <div class="home-section">
+      <div class="home-sec-head">
+        <h3 class="home-sec-title">★ 镇馆中文精标古图与影像精选 <span class="home-sec-sub">点击即可放大识读并切换原始高清图</span></h3>
+        <button class="btn btn-sm" data-jump-hall="photos" data-jump-cat="ANNOTATED">查看全部精标影像 →</button>
+      </div>
+      <div id="homeFeaturedPhotos" class="photo-grid"></div>
+    </div>
+
+    <!-- Featured Classics & Rare PDFs -->
+    <div class="home-section">
+      <div class="home-split-grid">
+        <div class="home-panel">
+          <div class="home-sec-head">
+            <h3 class="home-sec-title">📜 核心方志与古籍精选</h3>
+            <button class="btn btn-sm" data-jump-hall="classics">全部古籍 →</button>
+          </div>
+          <div id="homeFeaturedDocs" class="home-list"></div>
+        </div>
+        <div class="home-panel">
+          <div class="home-sec-head">
+            <h3 class="home-sec-title">📚 稀见善本 PDF 精选</h3>
+            <button class="btn btn-sm" data-jump-hall="pdfs">全部善本 →</button>
+          </div>
+          <div id="homeFeaturedPdfs" class="home-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- HALL 1: PHOTOS & MAPS -->
-  <section id="hall-photos" class="hall-view active">
+  <section id="hall-photos" class="hall-view">
     <div class="sub-toolbar">
       <div class="sub-toolbar-top">
         <input id="photoSearchInput" class="local-search" type="text" placeholder="筛选影像标题 / 老地名 / 年代 / 摄影师（如：汤姆森、海后滩、南普陀、茶桌仔、侨批）...">
@@ -452,7 +663,7 @@
     <div id="docsListContainer">
       <div class="sub-toolbar">
         <div class="sub-toolbar-top">
-          <input id="docSearchInput" class="local-search" type="text" placeholder="按书名、作者或摘要筛选古籍与考证（如：厦门志、东西洋考、闽中海错疏、枋湖、风俗记）...">
+          <input id="docSearchInput" class="local-search" type="text" placeholder="按书名、作者或摘要筛选古籍与考证（如：厦门志、东西洋考、闽中海错疏、鼓浪屿、风俗记）...">
           <span style="font-size:12.5px;color:var(--muted);">收录道光《厦门志》十六卷全本、《东西洋考》、《闽中海错疏》等点校全文及专题考释</span>
         </div>
         <div id="docCatPills" class="pill-row"></div>
@@ -588,7 +799,7 @@
   let BOOKS = [];
   let DOCS = [];
 
-  let activeHall = 'photos';
+  let activeHall = 'home';
   let activePhotoCat = 'ALL';
   let filteredPhotos = [];
   let currentPhotoIdx = -1;
@@ -605,8 +816,8 @@
   let activeBookCat = 'PDF_ALL';
 
   const HOT_KEYWORDS = [
-    '篔筜', '鼓浪屿', '海后滩', '十五音', '白话字', '海蛎',
-    '工夫茶', '沙茶', '保生大帝', '送王船', '南普陀', '枋湖',
+    '鼓浪屿', '篔筜', '海后滩', '十五音', '白话字', '海蛎',
+    '工夫茶', '沙茶', '保生大帝', '送王船', '南普陀', '日光岩',
     '万巴德', '杜嘉德', '侨批', '台运'
   ];
 
@@ -633,8 +844,9 @@
       sec.classList.toggle('active', sec.id === 'hall-' + hall);
     });
     if (!skipHash) {
-      history.replaceState(null, '', '#' + hall);
+      history.replaceState(null, '', hall === 'home' ? '#home' : '#' + hall);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   document.querySelectorAll('.hall-tab').forEach(btn => {
@@ -645,6 +857,102 @@
       switchHall(btn.dataset.hall);
     });
   });
+
+  document.getElementById('brandHomeBtn').addEventListener('click', () => {
+    switchHall('home');
+  });
+
+  document.querySelectorAll('[data-jump-hall]').forEach(el => {
+    el.addEventListener('click', () => {
+      const targetHall = el.getAttribute('data-jump-hall');
+      const targetCat = el.getAttribute('data-jump-cat');
+      if (targetHall === 'photos' && targetCat) {
+        activePhotoCat = targetCat;
+        buildPhotoCats();
+        renderPhotos();
+      }
+      switchHall(targetHall);
+    });
+  });
+
+  /* ================= HALL 0: HOME OVERVIEW ================= */
+  function renderHome() {
+    const pdfBooks = BOOKS.filter(b => b.fileType === 'pdf');
+    const annPhotos = PHOTOS.filter(p => p.annotatedRelPath);
+
+    document.getElementById('homeStatPhotos').textContent = PHOTOS.length;
+    document.getElementById('homeStatAnnotated').textContent = annPhotos.length;
+    document.getElementById('homeStatDocs').textContent = DOCS.length;
+    document.getElementById('homeStatPdfs').textContent = pdfBooks.length;
+
+    // 1. Featured annotated photos/maps (6 iconic items)
+    const featuredPhotos = annPhotos
+      .filter(p => !String(p.annotatedRelPath || '').includes('枋湖'))
+      .slice(0, 6);
+    const photoGrid = document.getElementById('homeFeaturedPhotos');
+    photoGrid.innerHTML = '';
+    featuredPhotos.forEach((it, idx) => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      card.onclick = () => openPhotoModal(idx, featuredPhotos);
+      const thumbSrc = it.annotatedRelPath ? fileUrl(it.annotatedRelPath) : fileUrl(it.relPath);
+      card.innerHTML =
+        `<div class="thumb-wrap">` +
+          `<img loading="lazy" src="${thumbSrc}" alt="${escHtml(it.cnTitle)}">` +
+          `<div class="badge-row"><span class="badge badge-gold">★ 中文精标</span><span class="badge">${escHtml(it.id)}</span></div>` +
+        `</div>` +
+        `<div class="card-body">` +
+          `<div class="card-title">${escHtml(it.cnTitle)}</div>` +
+          `<div class="card-meta">${escHtml(it.trueEra)} · ${escHtml(it.modernSpot)}</div>` +
+          `<div class="card-desc">${escHtml(it.cnExplain)}</div>` +
+        `</div>`;
+      photoGrid.appendChild(card);
+    });
+
+    // 2. Featured classics (4 flagship texts)
+    const preferredDocIds = ['BK-0001', 'BK-0002', 'BK-0004', 'BK-0045'];
+    const featuredDocs = preferredDocIds
+      .map(id => DOCS.find(d => d.bookId === id))
+      .filter(Boolean);
+    const docsList = featuredDocs.length ? featuredDocs : DOCS.slice(0, 4);
+    const docsEl = document.getElementById('homeFeaturedDocs');
+    docsEl.innerHTML = '';
+    docsList.forEach(d => {
+      const item = document.createElement('div');
+      item.className = 'home-list-item';
+      item.onclick = () => openDocReader(d.relPath);
+      item.innerHTML =
+        `<div class="home-list-top">` +
+          `<span class="home-list-title">${escHtml(d.title)}</span>` +
+          `<span class="tag-cat">${escHtml(d.folderLabel)}</span>` +
+        `</div>` +
+        `<div class="home-list-meta">${escHtml(d.author)}${d.era ? ' · ' + escHtml(d.era) : ''} · ${d.sizeKB} KB</div>` +
+        `<div class="home-list-desc">${escHtml(d.summary || d.excerpt)}</div>`;
+      docsEl.appendChild(item);
+    });
+
+    // 3. Featured rare PDFs (4 flagship editions)
+    const preferredPdfIds = ['BK-0033', 'BK-0021', 'BK-0017', 'BK-0011'];
+    const featuredPdfs = preferredPdfIds
+      .map(id => pdfBooks.find(b => b.id === id))
+      .filter(Boolean);
+    const pdfList = featuredPdfs.length ? featuredPdfs : pdfBooks.slice(0, 4);
+    const pdfsEl = document.getElementById('homeFeaturedPdfs');
+    pdfsEl.innerHTML = '';
+    pdfList.forEach(b => {
+      const item = document.createElement('div');
+      item.className = 'home-list-item';
+      item.onclick = () => openPdfModal(b);
+      item.innerHTML =
+        `<div class="home-list-top">` +
+          `<span class="home-list-title">${escHtml(b.title)}</span>` +
+          `<span class="type-badge type-pdf">PDF · ${b.sizeMB} MB</span>` +
+        `</div>` +
+        `<div class="home-list-meta">${escHtml(b.author)} · ${escHtml(b.era)}</div>` +
+        `<div class="home-list-desc">${escHtml(b.summary)}</div>`;
+      pdfsEl.appendChild(item);
+    });
+  }
 
   /* ================= HALL 1: PHOTOS ================= */
   function buildPhotoCats() {
@@ -1356,10 +1664,12 @@
   document.getElementById('btnPdfClose').onclick = closePdfModal;
 
   /* ================= HALL 4: UNIFIED FULL-TEXT SEARCH ================= */
-  function buildHotChips() {
-    const wrap = document.getElementById('hotSearchChips');
+  function renderHotChipsInto(wrapId, limit) {
+    const wrap = document.getElementById(wrapId);
+    if (!wrap) return;
     wrap.innerHTML = '';
-    HOT_KEYWORDS.forEach(kw => {
+    const list = limit ? HOT_KEYWORDS.slice(0, limit) : HOT_KEYWORDS;
+    list.forEach(kw => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pill';
@@ -1372,6 +1682,11 @@
     });
   }
 
+  function buildHotChips() {
+    renderHotChipsInto('hotSearchChips');
+    renderHotChipsInto('homeHotChips', 12);
+  }
+
   function highlightTermsHtml(text, terms) {
     let html = escHtml(text);
     (terms || []).forEach(t => {
@@ -1382,9 +1697,11 @@
     return html;
   }
 
-  async function runGlobalSearch(rawQ) {
+  async function runGlobalSearch(rawQ, autoSwitch = true) {
     const q = (rawQ || '').trim();
-    switchHall('search');
+    if (autoSwitch) {
+      switchHall('search');
+    }
     if (!q) {
       document.getElementById('searchResultSummary').textContent = '点击上方热门专题词，或在右上角输入任意老厦门地名、人物、民俗、饮食、方言词汇进行跨库检索。';
       document.getElementById('searchResultsBody').innerHTML = '';
@@ -1499,7 +1816,7 @@
       }
 
       if (totalHits === 0) {
-        container.innerHTML = `<div style="padding:40px;text-align:center;color:var(--muted);">未找到包含「${escHtml(q)}」的记录，试试用繁体异体、闽南语习惯用字（如“蛎”“篔”“枋”）或更短的关键词检索。</div>`;
+        container.innerHTML = `<div style="padding:40px;text-align:center;color:var(--muted);">未找到包含「${escHtml(q)}」的记录，试试用繁体异体、闽南语习惯用字（如“蛎”“篔”“鹭”）或更短的关键词检索。</div>`;
       }
     } catch (err) {
       document.getElementById('searchResultSummary').textContent = '检索出错：' + err.message;
@@ -1543,17 +1860,20 @@
       document.getElementById('headerSummaryStats').textContent =
         `全库馆藏：${PHOTOS.length} 幅历史影像（含 ${annCnt} 幅中文精标） · ${DOCS.length} 部点校古籍与考证 · ${pdfCnt} 部原版 PDF 善本`;
 
+      renderHome();
       buildPhotoCats();
       renderPhotos();
       buildDocCats();
       renderDocsList();
       buildBookCats();
       renderBooks();
-      runGlobalSearch('');
+      runGlobalSearch('', false);
 
       const hash = (location.hash || '').replace(/^#/, '');
-      if (['photos', 'classics', 'pdfs', 'search'].includes(hash)) {
+      if (['home', 'photos', 'classics', 'pdfs', 'search'].includes(hash)) {
         switchHall(hash, true);
+      } else {
+        switchHall('home', true);
       }
     } catch (err) {
       document.getElementById('headerSummaryStats').textContent = '数据加载失败：' + err.message;
